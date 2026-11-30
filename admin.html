@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>پنل مدیریت | مشاور حقوق</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand"><span>مشاور حقوق</span></a>
+      <span class="muted small">پنل مدیریت</span>
+      <button class="btn tiny outline" id="logoutBtn">خروج</button>
+    </div>
+  </header>
+
+  <main class="section dash">
+    <div class="container">
+
+      <div class="glass dash-panel" id="denied" hidden>
+        <p>شما دسترسی مدیر ندارید. <a class="text-link" href="index.html">بازگشت به سایت</a></p>
+      </div>
+
+      <div id="adminMain" hidden>
+        <span class="eyebrow">مدیریت سایت</span>
+        <h1 class="dash-title">سلام، <span id="welcomeName"></span></h1>
+
+        <div class="dash-tabs">
+          <button class="dash-tab active" data-tab="requests">پرسش‌ها و درخواست‌ها</button>
+          <button class="dash-tab" data-tab="fields">حوزه‌های حقوقی</button>
+          <button class="dash-tab" data-tab="terms">دیکشنری</button>
+        </div>
+
+        <!-- ===== پرسش‌ها ===== -->
+        <section class="glass dash-panel" data-panel="requests">
+          <div id="adminRequests"><p class="muted">در حال بارگذاری…</p></div>
+        </section>
+
+        <!-- ===== حوزه‌ها ===== -->
+        <section class="glass dash-panel" data-panel="fields" hidden>
+          <form id="fieldForm" class="auth-form">
+            <input type="hidden" id="fieldId">
+            <label for="fieldSlug">شناسه انگلیسی (مثلاً criminal)</label>
+            <input type="text" id="fieldSlug" required>
+            <label for="fieldTitle">عنوان حوزه</label>
+            <input type="text" id="fieldTitle" required>
+            <label for="fieldDesc">توضیح کوتاه</label>
+            <textarea id="fieldDesc" rows="3"></textarea>
+            <label for="fieldIcon">آیکون (یک کاراکتر)</label>
+            <input type="text" id="fieldIcon" maxlength="2">
+            <label for="fieldOrder">ترتیب نمایش (عدد)</label>
+            <input type="number" id="fieldOrder" value="0">
+            <label class="check"><input type="checkbox" id="fieldPublished" checked> منتشر شود</label>
+            <div class="admin-actions">
+              <button type="submit" class="btn">ذخیره</button>
+              <button type="button" class="btn outline" id="fieldReset">پاک کردن فرم</button>
+            </div>
+            <p class="form-msg" id="fieldMsg" aria-live="polite"></p>
+          </form>
+          <div id="fieldList" class="admin-list"></div>
+        </section>
+
+        <!-- ===== دیکشنری ===== -->
+        <section class="glass dash-panel" data-panel="terms" hidden>
+          <form id="termForm" class="auth-form">
+            <input type="hidden" id="termId">
+            <div class="quick-field">
+        <div class="quick-field">
+  <label for="quickFieldTitle">افزودن حوزه‌ی جدید</label>
+  <div class="quick-row">
+    <input type="text" id="quickFieldTitle" placeholder="مثلاً: کار و استخدام">
+    <button type="button" class="btn small outline" id="quickFieldBtn">افزودن</button>
+  </div>
+  <p class="form-msg" id="quickFieldMsg" aria-live="polite"></p>
+</div>
+            <label for="termField">حوزه</label>
+            <select id="termField"></select>
+            <label for="termText">اصطلاح</label>
+            <input type="text" id="termText" required>
+            <label for="termDef">تعریف ساده</label>
+            <textarea id="termDef" rows="4" required></textarea>
+            <label for="termOrder">ترتیب نمایش (عدد)</label>
+            <input type="number" id="termOrder" value="0">
+            <label class="check"><input type="checkbox" id="termPublished" checked> منتشر شود</label>
+            <div class="admin-actions">
+              <button type="submit" class="btn">ذخیره</button>
+              <button type="button" class="btn outline" id="termReset">پاک کردن فرم</button>
+            </div>
+            <p class="form-msg" id="termMsg" aria-live="polite"></p>
+          </form>
+          <div id="termList" class="admin-list"></div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/config.js"></script>
+  <script src="assets/admin.js"></script>
+</body>
+</html>

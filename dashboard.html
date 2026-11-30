@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>پنل من | مشاور حقوق</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand"><span>مشاور حقوق</span></a>
+      <a href="index.html" class="back-link">← بازگشت به سایت</a>
+      <button class="btn tiny outline" id="logoutBtn">خروج</button>
+    </div>
+  </header>
+
+  <main class="section dash">
+    <div class="container">
+      <span class="eyebrow">پنل کاربری</span>
+      <h1 class="dash-title">سلام، <span id="welcomeName"></span></h1>
+
+      <div class="dash-tabs">
+        <button class="dash-tab active" data-tab="requests">پرسش‌ها و درخواست‌ها</button>
+        <button class="dash-tab" data-tab="ai">گفت‌وگوهای عادل</button>
+        <button class="dash-tab" data-tab="new">پرسش جدید از وکیل</button>
+      </div>
+
+      <section class="glass dash-panel" data-panel="requests">
+        <div id="requestList"><p class="muted">در حال بارگذاری…</p></div>
+      </section>
+
+      <section class="glass dash-panel" data-panel="ai" hidden>
+        <div id="aiList"><p class="muted">در حال بارگذاری…</p></div>
+      </section>
+
+      <section class="glass dash-panel" data-panel="new" hidden>
+        <form id="newForm" class="auth-form">
+          <label for="reqKind">نوع درخواست</label>
+          <select id="reqKind">
+            <option value="question">پرسش از وکیل</option>
+            <option value="review">درخواست بررسی پرونده</option>
+          </select>
+
+          <label for="reqSubject">موضوع</label>
+          <input type="text" id="reqSubject" maxlength="150" required>
+
+          <label for="reqDetails">شرح پرسش یا پرونده</label>
+          <textarea id="reqDetails" rows="6" required></textarea>
+
+          <button type="submit" class="btn">ارسال</button>
+          <p class="form-msg" id="reqMsg" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/config.js"></script>
+  <script src="assets/dashboard.js"></script>
+</body>
+</html>
