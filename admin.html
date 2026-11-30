@@ -3,102 +3,287 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>پنل مدیریت | مشاور حقوق</title>
+  <meta name="description" content="مشاور حقوق؛ پاسخ هوش مصنوعی عادل به پرسش‌های عمومی حقوقی و پرسش و پاسخ با وکیل پایه یک دادگستری.">
+  <title>مشاور حقوق | یک سؤال، دو مسیر</title>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
+  <!-- ===== هدر ===== -->
   <header class="nav">
     <div class="container nav-inner">
-      <a href="index.html" class="brand"><span>مشاور حقوق</span></a>
-      <span class="muted small">پنل مدیریت</span>
-      <button class="btn tiny outline" id="logoutBtn">خروج</button>
+      <a href="#home" class="brand">
+        <span class="brand-mark">
+          <svg width="22" height="22" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M40 80 Q100 70 160 80"/>
+            <path d="M100 60 V160"/>
+            <path d="M75 160 H125"/>
+            <path d="M40 80 L20 125 M40 80 L60 125"/>
+            <path d="M20 125 H60 Q55 142 40 142 Q25 142 20 125 Z"/>
+            <path d="M160 80 L140 125 M160 80 L180 125"/>
+            <path d="M140 125 H180 Q175 142 160 142 Q145 142 140 125 Z"/>
+            <circle cx="100" cy="55" r="9" fill="currentColor"/>
+          </svg>
+        </span>
+        <span>مشاور حقوق</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#services">خدمات</a>
+        <a href="#fields">حوزه‌های حقوقی</a>
+        <a href="#glossary">دیکشنری</a>
+        <a href="#profile">درباره مشاور</a>
+      </nav>
+      <button class="btn tiny outline" id="accountBtn">ورود / حساب کاربری</button>
     </div>
   </header>
 
-  <main class="section dash">
-    <div class="container">
-
-      <div class="glass dash-panel" id="denied" hidden>
-        <p>شما دسترسی مدیر ندارید. <a class="text-link" href="index.html">بازگشت به سایت</a></p>
-      </div>
-
-      <div id="adminMain" hidden>
-        <span class="eyebrow">مدیریت سایت</span>
-        <h1 class="dash-title">سلام، <span id="welcomeName"></span></h1>
-
-        <div class="dash-tabs">
-          <button class="dash-tab active" data-tab="requests">پرسش‌ها و درخواست‌ها</button>
-          <button class="dash-tab" data-tab="fields">حوزه‌های حقوقی</button>
-          <button class="dash-tab" data-tab="terms">دیکشنری</button>
+  <main>
+    <!-- ===== معرفی ===== -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <span class="eyebrow">راهنمایی حقوقی، روشن و قابل‌فهم</span>
+          <h1>یک سؤال<br><em>دو مسیر</em></h1>
+          <p class="lead">پرسشت را از عادل بپرس، یا برای بررسی دقیق‌تر، پرونده‌ات را با وکیل در میان بگذار.</p>
+          <div class="actions">
+            <button class="btn">پرسش از عادل ↗</button>
+            <button class="btn outline">بررسی با وکیل</button>
+          </div>
+          <p class="note">پاسخ‌های هوش مصنوعی اطلاعات عمومی‌اند و جایگزین بررسی تخصصی پرونده نیستند.</p>
         </div>
 
-        <!-- ===== پرسش‌ها ===== -->
-        <section class="glass dash-panel" data-panel="requests">
-          <div id="adminRequests"><p class="muted">در حال بارگذاری…</p></div>
-        </section>
-
-        <!-- ===== حوزه‌ها ===== -->
-        <section class="glass dash-panel" data-panel="fields" hidden>
-          <form id="fieldForm" class="auth-form">
-            <input type="hidden" id="fieldId">
-            <label for="fieldSlug">شناسه انگلیسی (مثلاً criminal)</label>
-            <input type="text" id="fieldSlug" required>
-            <label for="fieldTitle">عنوان حوزه</label>
-            <input type="text" id="fieldTitle" required>
-            <label for="fieldDesc">توضیح کوتاه</label>
-            <textarea id="fieldDesc" rows="3"></textarea>
-            <label for="fieldIcon">آیکون (یک کاراکتر)</label>
-            <input type="text" id="fieldIcon" maxlength="2">
-            <label for="fieldOrder">ترتیب نمایش (عدد)</label>
-            <input type="number" id="fieldOrder" value="0">
-            <label class="check"><input type="checkbox" id="fieldPublished" checked> منتشر شود</label>
-            <div class="admin-actions">
-              <button type="submit" class="btn">ذخیره</button>
-              <button type="button" class="btn outline" id="fieldReset">پاک کردن فرم</button>
-            </div>
-            <p class="form-msg" id="fieldMsg" aria-live="polite"></p>
-          </form>
-          <div id="fieldList" class="admin-list"></div>
-        </section>
-
-        <!-- ===== دیکشنری ===== -->
-        <section class="glass dash-panel" data-panel="terms" hidden>
-          <form id="termForm" class="auth-form">
-            <input type="hidden" id="termId">
-            <div class="quick-field">
-        <div class="quick-field">
-  <label for="quickFieldTitle">افزودن حوزه‌ی جدید</label>
-  <div class="quick-row">
-    <input type="text" id="quickFieldTitle" placeholder="مثلاً: کار و استخدام">
-    <button type="button" class="btn small outline" id="quickFieldBtn">افزودن</button>
-  </div>
-  <p class="form-msg" id="quickFieldMsg" aria-live="polite"></p>
-</div>
-            <label for="termField">حوزه</label>
-            <select id="termField"></select>
-            <label for="termText">اصطلاح</label>
-            <input type="text" id="termText" required>
-            <label for="termDef">تعریف ساده</label>
-            <textarea id="termDef" rows="4" required></textarea>
-            <label for="termOrder">ترتیب نمایش (عدد)</label>
-            <input type="number" id="termOrder" value="0">
-            <label class="check"><input type="checkbox" id="termPublished" checked> منتشر شود</label>
-            <div class="admin-actions">
-              <button type="submit" class="btn">ذخیره</button>
-              <button type="button" class="btn outline" id="termReset">پاک کردن فرم</button>
-            </div>
-            <p class="form-msg" id="termMsg" aria-live="polite"></p>
-          </form>
-          <div id="termList" class="admin-list"></div>
-        </section>
-
+        <div class="hero-art">
+          <img src="assets/lady-justice.png" alt="نماد عدالت: بانوی عدالت با ترازو">
+        </div>
       </div>
-    </div>
+    </section>
+
+    <!-- ===== خدمات ===== -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">خدمات</span>
+          <h2>مسیر مناسب پرسش خود را انتخاب کن</h2>
+          <p class="muted">از یک پرسش سریع با عادل تا بررسی تخصصی پرونده با وکیل.</p>
+        </div>
+
+        <div class="glass services-wrap">
+          <div class="service-grid">
+            <article class="card">
+              <span class="chip">پاسخ اولیه</span>
+              <h3>پاسخ هوش مصنوعی عادل</h3>
+              <p>جواب سؤالت را از عادل بگیر.</p>
+              <button class="text-link">پرسیدن سؤال ←</button>
+            </article>
+
+            <article class="card card-featured">
+              <span class="chip">بررسی تخصصی</span>
+              <h3>بررسی با وکیل</h3>
+              <p>پرسش و پاسخ با وکیل پایه یک دادگستری.</p>
+              <button class="text-link">ثبت درخواست ←</button>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== حوزه‌های حقوقی ===== -->
+    <section class="section" id="fields">
+      <div class="container">
+        <div class="split-head">
+          <div class="section-heading">
+            <span class="eyebrow">حوزه‌های حقوقی</span>
+            <h2>پرونده شما به کدام حوزه مربوط است؟</h2>
+            <p class="muted">یک حوزه را انتخاب کن تا اصطلاحات مربوط به آن در دیکشنری نشان داده شود.</p>
+          </div>
+          <img class="side-art" src="assets/fields-scale.png" alt="" aria-hidden="true">
+        </div>
+
+        <div class="field-grid">
+          <button class="field-card" data-cat="کیفری">
+            <span class="field-icon">⚖</span>
+            <h3>قتل و جرایم</h3>
+            <p>شکایت کیفری، متهم، شاکی و روند رسیدگی.</p>
+          </button>
+          <button class="field-card" data-cat="مدنی">
+            <span class="field-icon">✎</span>
+            <h3>معاملات و قراردادها</h3>
+            <p>توافق‌ها، تعهدات و اختلاف طرفین قرارداد.</p>
+          </button>
+          <button class="field-card" data-cat="ارث">
+            <span class="field-icon">⌘</span>
+            <h3>ارث و وصیت</h3>
+            <p>سهم‌الارث، وراث و تنظیم وصیت‌نامه.</p>
+          </button>
+          <button class="field-card" data-cat="خانواده">
+            <span class="field-icon">♡</span>
+            <h3>خانواده و طلاق</h3>
+            <p>مهریه، حضانت، نفقه و امور خانواده.</p>
+          </button>
+          <button class="field-card" data-cat="تجاری">
+            <span class="field-icon">✓</span>
+            <h3>چک و بدهی</h3>
+            <p>چک بلامحل، اجرای احکام و مطالبه بدهی.</p>
+          </button>
+          <button class="field-card" data-cat="مدنی">
+            <span class="field-icon">⌂</span>
+            <h3>ملک و اجاره</h3>
+            <p>اجاره‌نامه، تخلیه، خرید و فروش ملک.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== دیکشنری اصطلاحات ===== -->
+    <section class="section" id="glossary">
+      <div class="container">
+        <div class="split-head">
+          <div class="section-heading">
+            <span class="eyebrow">دیکشنری حقوقی</span>
+            <h2>توضیح ساده اصطلاحات حقوقی</h2>
+            <p class="muted">اصطلاح مورد نظرت را جست‌وجو کن یا بر اساس حوزه فیلتر کن.</p>
+          </div>
+          <img class="side-art" src="assets/glossary-art.png" alt="" aria-hidden="true">
+        </div>
+
+        <div class="glass glossary-box">
+          <div class="glossary-tools">
+            <input type="search" id="termSearch" placeholder="جست‌وجوی اصطلاح…" aria-label="جست‌وجوی اصطلاح">
+            <div class="filter-row">
+              <button class="filter-btn active" data-cat="">همه</button>
+              <button class="filter-btn" data-cat="کیفری">کیفری</button>
+              <button class="filter-btn" data-cat="مدنی">مدنی</button>
+              <button class="filter-btn" data-cat="خانواده">خانواده</button>
+              <button class="filter-btn" data-cat="ارث">ارث</button>
+              <button class="filter-btn" data-cat="تجاری">تجاری</button>
+            </div>
+          </div>
+
+          <dl class="term-list">
+            <div class="term" data-cat="کیفری">
+              <dt>شاکی</dt>
+              <dd>کسی که به‌عنوان زیان‌دیده از جرم، شکایت کیفری را مطرح می‌کند.</dd>
+            </div>
+            <div class="term" data-cat="کیفری">
+              <dt>متهم</dt>
+              <dd>کسی که علیه او اتهام جرم مطرح شده و تا زمان صدور حکم قطعی، متهم محسوب می‌شود.</dd>
+            </div>
+            <div class="term" data-cat="مدنی">
+              <dt>قرارداد</dt>
+              <dd>توافق دو یا چند طرف که برای آن‌ها تعهد حقوقی ایجاد می‌کند.</dd>
+            </div>
+            <div class="term" data-cat="خانواده">
+              <dt>مهریه</dt>
+              <dd>مالی که به موجب عقد نکاح، بر عهده شوهر قرار می‌گیرد و به زن تعلق دارد.</dd>
+            </div>
+            <div class="term" data-cat="خانواده">
+              <dt>حضانت</dt>
+              <dd>حق نگهداری و تربیت فرزند، که در قانون بر اساس شرایط مشخصی تعیین می‌شود.</dd>
+            </div>
+            <div class="term" data-cat="ارث">
+              <dt>وارث</dt>
+              <dd>کسی که طبق قانون، پس از فوت شخص، از اموال او سهمی می‌برد.</dd>
+            </div>
+            <div class="term" data-cat="ارث">
+              <dt>وصیت</dt>
+              <dd>اراده شخص درباره اموال خود برای بعد از فوتش، در حدود مقررات قانونی.</dd>
+            </div>
+            <div class="term" data-cat="تجاری">
+              <dt>چک بلامحل</dt>
+              <dd>چکی که هنگام مراجعه به بانک، به دلیل نداشتن موجودی پرداخت نمی‌شود.</dd>
+            </div>
+          </dl>
+
+          <p class="empty" id="noResult" hidden>اصطلاحی با این مشخصات پیدا نشد.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== درباره مشاور ===== -->
+    <section class="section" id="profile">
+      <div class="container">
+        <div class="glass profile-box">
+          <div class="portrait">
+            <span aria-hidden="true">◈</span>
+          </div>
+
+          <span class="eyebrow">درباره مشاور</span>
+          <h2>مشاور حقوق</h2>
+          <p class="profile-status">کارآموز وکالت در مرکز وکلای استان کردستان</p>
+
+          <div class="profile-actions">
+            <button class="btn outline" id="bioBtn" aria-expanded="false" aria-controls="bioText">بیوگرافی مشاور</button>
+            <button class="btn">پرسش از مشاور</button>
+          </div>
+
+          <p class="bio-text" id="bioText" hidden>توضیحات کوتاه درباره مشاور به‌زودی از پنل مدیریت اضافه می‌شود.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
+  <!-- ===== فوتر ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">© مشاور حقوق</p>
+      <div class="footer-contact">
+        <p><strong>آدرس دفتر:</strong> <span data-contact="address">به‌زودی تکمیل می‌شود</span></p>
+        <p><strong>ایمیل:</strong> <span data-contact="email">به‌زودی تکمیل می‌شود</span></p>
+        <p><strong>اینستاگرام:</strong> <span data-contact="instagram">به‌زودی تکمیل می‌شود</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== پنجره ورود و ثبت‌نام ===== -->
+  <div id="authModal" class="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+
+    <div class="modal-panel glass" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button class="modal-close" data-close aria-label="بستن">×</button>
+
+      <!-- حالت ورود/ثبت‌نام -->
+      <div id="authView">
+        <h2 class="modal-title" id="authTitle">ورود یا ثبت‌نام</h2>
+
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-tab="login">ورود</button>
+          <button class="auth-tab" data-tab="signup">ثبت‌نام</button>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+          <label for="loginEmail">ایمیل</label>
+          <input type="email" id="loginEmail" name="email" required autocomplete="email">
+          <label for="loginPassword">رمز عبور</label>
+          <input type="password" id="loginPassword" name="password" required autocomplete="current-password">
+          <button type="submit" class="btn">ورود</button>
+        </form>
+
+        <form id="signupForm" class="auth-form" hidden>
+          <label for="signupName">نام و نام خانوادگی</label>
+          <input type="text" id="signupName" name="fullName" required autocomplete="name">
+          <label for="signupEmail">ایمیل</label>
+          <input type="email" id="signupEmail" name="email" required autocomplete="email">
+          <label for="signupPassword">رمز عبور (حداقل ۶ کاراکتر)</label>
+          <input type="password" id="signupPassword" name="password" required minlength="6" autocomplete="new-password">
+          <button type="submit" class="btn">ساخت حساب</button>
+        </form>
+
+        <p class="form-msg" id="authMsg" aria-live="polite"></p>
+      </div>
+
+      <!-- حالت کاربر واردشده -->
+      <div id="accountView" class="account-box" hidden>
+        <h2 class="modal-title">حساب کاربری</h2>
+        <p>خوش آمدی، <strong id="userName"></strong></p>
+        <a class="btn" href="dashboard.html">پنل من</a>
+        <button class="btn outline" id="logoutBtn">خروج از حساب</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== اسکریپت‌ها ===== -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="assets/config.js"></script>
-  <script src="assets/admin.js"></script>
+  <script src="assets/app.js"></script>
 </body>
 </html>
