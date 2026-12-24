@@ -1,208 +1,545 @@
-// ===== ۰. اتصال به Supabase =====
+
+// ==========================================
+// 1. اتصال به Supabase
+// ==========================================
+
 const sb = window.supabase.createClient(
   window.APP_CONFIG.SUPABASE_URL,
   window.APP_CONFIG.SUPABASE_KEY
 );
 
-// ===== ۱. نور دنبال موس روی کارت‌ها =====
-document.querySelectorAll(".card").forEach(function (card) {
-  card.addEventListener("mousemove", function (event) {
+// ==========================================
+// 2. ابزارهای عمومی
+// ==========================================
+
+const $ = (id) => document.getElementById(id);
+
+function showElement(element) {
+  if (element) element.hidden = false;
+}
+
+function hideElement(element) {
+  if (element) element.hidden = true;
+}
+
+async function getCurrentUser() {
+  const { data, error } = await sb.auth.getUser();
+  if (error) return null;
+  return data.user;
+}
+
+// ==========================================
+// 3. افکت کارت‌ها
+// ==========================================
+
+document.querySelectorAll(".card").forEach((card) => {
+  card.addEventListener("mousemove", (event) => {
     const rect = card.getBoundingClientRect();
-    card.style.setProperty("--mx", (event.clientX - rect.left) + "px");
-    card.style.setProperty("--my", (event.clientY - rect.top) + "px");
+
+    card.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+    card.style.setProperty("--my", `${event.clientY - rect.top}px`);
   });
 });
 
-// ===== ۲. نمایش و بستن بیوگرافی مشاور =====
-const bioBtn = document.getElementById("bioBtn");
-const bioText = document.getElementById("bioText");
+// ==========================================
+// 4. بیوگرافی مشاور
+// ==========================================
 
-bioBtn.addEventListener("click", function () {
-  bioText.hidden = !bioText.hidden;
-  bioBtn.setAttribute("aria-expanded", String(!bioText.hidden));
-  bioBtn.textContent = bioText.hidden ? "بیوگرافی مشاور" : "بستن بیوگرافی";
-});
+const bioBtn = $("bioBtn");
+const bioText = $("bioText");
 
-// ===== ۳. دیکشنری: جست‌وجو و فیلتر =====
-const termSearch = document.getElementById("termSearch");
+if (bioBtn && bioText) {
+  bioBtn.addEventListener("click", () => {
+    bioText.hidden = !bioText.hidden;
+
+    bioBtn.setAttribute(
+      "aria-expanded",
+      String(!bioText.hidden)
+    );
+
+    bioBtn.textContent = bioText.hidden
+      ? "بیوگرافی مشاور"
+      : "بستن بیوگرافی";
+  });
+}
+
+// ==========================================
+// 5. دیکشنری حقوقی
+// ==========================================
+
+const termSearch = $("termSearch");
 const filterBtns = document.querySelectorAll(".filter-btn");
 const terms = document.querySelectorAll(".term");
-const noResult = document.getElementById("noResult");
+const noResult = $("noResult");
+
 let currentCat = "";
 
 function applyFilter() {
+  if (!termSearch || !noResult) return;
+
   const query = termSearch.value.trim();
   let shown = 0;
 
-  terms.forEach(function (term) {
-    const matchCat = !currentCat || term.dataset.cat === currentCat;
-    const matchText = !query || term.textContent.includes(query);
+  terms.forEach((term) => {
+    const matchCat =
+      !currentCat || term.dataset.cat === currentCat;
+
+    const matchText =
+      !query || term.textContent.includes(query);
+
     const visible = matchCat && matchText;
+
     term.hidden = !visible;
+
     if (visible) shown++;
   });
 
   noResult.hidden = shown > 0;
 }
 
-termSearch.addEventListener("input", applyFilter);
+if (termSearch) {
+  termSearch.addEventListener("input", applyFilter);
+}
 
-filterBtns.forEach(function (btn) {
-  btn.addEventListener("click", function () {
-    currentCat = btn.dataset.cat;
-    filterBtns.forEach(function (b) {
-      b.classList.toggle("active", b === btn);
+filterBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    currentCat = btn.dataset.cat || "";
+
+    filterBtns.forEach((item) => {
+      item.classList.toggle("active", item === btn);
     });
+
     applyFilter();
   });
 });
 
-// ===== ۴. کلیک روی حوزه: فیلتر دیکشنری و رفتن به آن بخش =====
-document.querySelectorAll(".field-card").forEach(function (card) {
-  card.addEventListener("click", function () {
-    currentCat = card.dataset.cat;
-    filterBtns.forEach(function (b) {
-      b.classList.toggle("active", b.dataset.cat === currentCat);
+document.querySelectorAll(".field-card").forEach((card) => {
+  card.addEventListener("click", () => {
+    currentCat = card.dataset.cat || "";
+
+    filterBtns.forEach((btn) => {
+      btn.classList.toggle(
+        "active",
+        btn.dataset.cat === currentCat
+      );
     });
+
     applyFilter();
-    document.getElementById("glossary").scrollIntoView({ behavior: "smooth" });
+
+    $("glossary")?.scrollIntoView({
+      behavior: "smooth"
+    });
   });
 });
 
-// ===== ۵. ورود و ثبت‌نام =====
-const accountBtn = document.getElementById("accountBtn");
-const authModal = document.getElementById("authModal");
-const authView = document.getElementById("authView");
-const accountView = document.getElementById("accountView");
-const authMsg = document.getElementById("authMsg");
-const userName = document.getElementById("userName");
-const loginForm = document.getElementById("loginForm");
-const signupForm = document.getElementById("signupForm");
+// ==========================================
+// 6. ورود و ثبت‌نام
+// ==========================================
 
-function openModal() {
-  authModal.hidden = false;
+const accountBtn = $("accountBtn");
+const authModal = $("authModal");
+const authView = $("authView");
+const accountView = $("accountView");
+const authMsg = $("authMsg");
+const userName = $("userName");
+const loginForm = $("loginForm");
+const signupForm = $("signupForm");
+
+function setAuthMessage(message, isError = false) {
+  if (!authMsg) return;
+
+  authMsg.textContent = message;
+  authMsg.className =
+    "form-msg" + (isError ? " error" : message ? " ok" : "");
+}
+
+function openAuthModal() {
+  showElement(authModal);
   document.body.style.overflow = "hidden";
 }
 
-function closeModal() {
-  authModal.hidden = true;
+function closeAuthModal() {
+  hideElement(authModal);
   document.body.style.overflow = "";
-  setMsg("");
+  setAuthMessage("");
 }
 
-function setMsg(text, isError) {
-  authMsg.textContent = text;
-  authMsg.className = "form-msg" + (isError ? " error" : (text ? " ok" : ""));
-}
+function translateError(message) {
+  const errors = {
+    "Invalid login credentials":
+      "ایمیل یا رمز عبور اشتباه است.",
 
-function translateError(msg) {
-  const map = {
-    "Invalid login credentials": "ایمیل یا رمز عبور اشتباه است.",
-    "Email not confirmed": "ایمیل هنوز تأیید نشده است. لینک تأیید را بررسی کن.",
-    "User already registered": "این ایمیل قبلاً ثبت شده است.",
-    "Password should be at least 6 characters.": "رمز عبور باید حداقل ۶ کاراکتر باشد.",
-    "Unable to validate email address: invalid format": "فرمت ایمیل درست نیست."
+    "Email not confirmed":
+      "ایمیل هنوز تأیید نشده است. لینک تأیید را بررسی کن.",
+
+    "User already registered":
+      "این ایمیل قبلاً ثبت شده است."
   };
-  return map[msg] || msg;
+
+  return errors[message] || message;
 }
 
-accountBtn.addEventListener("click", openModal);
+accountBtn?.addEventListener("click", openAuthModal);
 
-document.querySelectorAll("[data-close]").forEach(function (el) {
-  el.addEventListener("click", closeModal);
+document.querySelectorAll("[data-close]").forEach((element) => {
+  element.addEventListener("click", closeAuthModal);
 });
 
-document.addEventListener("keydown", function (e) {
-  if (e.key === "Escape" && !authModal.hidden) closeModal();
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+
+  if (authModal && !authModal.hidden) closeAuthModal();
+  if ($("adelModal") && !$("adelModal").hidden) closeAdelModal();
+  if ($("lawyerModal") && !$("lawyerModal").hidden) closeLawyerModal();
 });
 
 // تب‌های ورود و ثبت‌نام
-document.querySelectorAll(".auth-tab").forEach(function (tab) {
-  tab.addEventListener("click", function () {
-    document.querySelectorAll(".auth-tab").forEach(function (t) {
-      t.classList.toggle("active", t === tab);
+document.querySelectorAll(".auth-tab").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".auth-tab").forEach((item) => {
+      item.classList.toggle("active", item === tab);
     });
-    loginForm.hidden = tab.dataset.tab !== "login";
-    signupForm.hidden = tab.dataset.tab !== "signup";
-    setMsg("");
+
+    if (loginForm) loginForm.hidden = tab.dataset.tab !== "login";
+    if (signupForm) signupForm.hidden = tab.dataset.tab !== "signup";
+
+    setAuthMessage("");
   });
 });
 
 // ورود
-loginForm.addEventListener("submit", async function (e) {
-  e.preventDefault();
-  const f = e.target;
-  setMsg("در حال ورود…");
+loginForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const form = event.currentTarget;
+
+  setAuthMessage("در حال ورود...");
 
   const { error } = await sb.auth.signInWithPassword({
-    email: f.email.value.trim(),
-    password: f.password.value
+    email: form.email.value.trim(),
+    password: form.password.value
   });
 
   if (error) {
-    setMsg("ورود انجام نشد: " + translateError(error.message), true);
+    setAuthMessage(
+      translateError(error.message),
+      true
+    );
     return;
   }
-  f.reset();
-  closeModal();
+
+  form.reset();
+  closeAuthModal();
 });
 
 // ثبت‌نام
-signupForm.addEventListener("submit", async function (e) {
-  e.preventDefault();
-  const f = e.target;
-  const name = f.fullName.value.trim();
-  const email = f.email.value.trim();
-  const password = f.password.value;
+signupForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const form = event.currentTarget;
+
+  const name = form.fullName.value.trim();
+  const email = form.email.value.trim();
+  const password = form.password.value;
 
   if (password.length < 6) {
-    setMsg("رمز عبور باید حداقل ۶ کاراکتر باشد.", true);
+    setAuthMessage("رمز عبور باید حداقل ۶ کاراکتر باشد.", true);
     return;
   }
 
-  setMsg("در حال ساخت حساب…");
+  setAuthMessage("در حال ساخت حساب...");
 
   const { data, error } = await sb.auth.signUp({
-    email: email,
-    password: password,
-    options: { data: { full_name: name } }
+    email,
+    password,
+    options: {
+      data: {
+        full_name: name
+      }
+    }
   });
 
   if (error) {
-    setMsg("ثبت‌نام انجام نشد: " + translateError(error.message), true);
+    setAuthMessage(
+      translateError(error.message),
+      true
+    );
     return;
   }
 
-  f.reset();
-  // اگر تأیید ایمیل فعال باشد، session خالی است
+  form.reset();
+
   if (!data.session) {
-    setMsg("حساب ساخته شد. لینک تأیید را در ایمیلت بررسی کن.");
+    setAuthMessage(
+      "حساب ساخته شد. لینک تأیید را در ایمیلت بررسی کن."
+    );
     return;
   }
-  closeModal();
+
+  closeAuthModal();
 });
 
 // خروج
-document.getElementById("logoutBtn").addEventListener("click", async function () {
-  await sb.auth.signOut();
-  closeModal();
+$("logoutBtn")?.addEventListener("click", async () => {
+  const { error } = await sb.auth.signOut();
+
+  if (error) {
+    setAuthMessage(error.message, true);
+    return;
+  }
+
+  closeAuthModal();
 });
 
-// نمایش وضعیت ورود در دکمه هدر و داخل پنجره
+// نمایش وضعیت حساب
 function renderAuthState(session) {
+  if (!accountBtn) return;
+
   if (session) {
-    const name = session.user.user_metadata.full_name || session.user.email;
+    const name =
+      session.user.user_metadata?.full_name ||
+      session.user.email;
+
     accountBtn.textContent = name;
-    userName.textContent = name;
-    authView.hidden = true;
-    accountView.hidden = false;
+
+    if (userName) userName.textContent = name;
+
+    hideElement(authView);
+    showElement(accountView);
   } else {
     accountBtn.textContent = "ورود / حساب کاربری";
-    authView.hidden = false;
-    accountView.hidden = true;
+
+    showElement(authView);
+    hideElement(accountView);
   }
 }
 
-sb.auth.onAuthStateChange(function (_event, session) {
+sb.auth.onAuthStateChange((_event, session) => {
   renderAuthState(session);
 });
+
+// ==========================================
+// 7. پنجره عادل
+// ==========================================
+
+const adelModal = $("adelModal");
+const adelMessages = $("adelMessages");
+const adelForm = $("adelForm");
+const adelInput = $("adelInput");
+const adelStatus = $("adelStatus");
+const adelSendBtn = $("adelSendBtn");
+
+let currentConversationId = null;
+
+function openAdelModal() {
+  showElement(adelModal);
+  document.body.style.overflow = "hidden";
+
+  adelInput?.focus();
+}
+
+function closeAdelModal() {
+  hideElement(adelModal);
+  document.body.style.overflow = "";
+}
+
+$("openAdelBtn")?.addEventListener("click", openAdelModal);
+$("openAdelServiceBtn")?.addEventListener("click", openAdelModal);
+
+function addAdelMessage(message, role = "assistant") {
+  if (!adelMessages) return;
+
+  const bubble = document.createElement("div");
+
+  bubble.className =
+    "bubble" + (role === "user" ? " mine" : "");
+
+  // نمایش امن متن؛ بدون اجرای HTML
+  bubble.textContent = message;
+
+  adelMessages.appendChild(bubble);
+
+  adelMessages.scrollTop = adelMessages.scrollHeight;
+}
+
+function setAdelStatus(message, isError = false) {
+  if (!adelStatus) return;
+
+  adelStatus.textContent = message;
+  adelStatus.classList.toggle("error", isError);
+}
+
+adelForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const message = adelInput?.value.trim();
+
+  if (!message) return;
+
+  const user = await getCurrentUser();
+
+  if (!user) {
+    closeAdelModal();
+    openAuthModal();
+    setAuthMessage("برای استفاده از عادل ابتدا وارد حساب کاربری شو.");
+    return;
+  }
+
+  addAdelMessage(message, "user");
+
+  adelInput.value = "";
+  adelInput.disabled = true;
+
+  if (adelSendBtn) adelSendBtn.disabled = true;
+
+  setAdelStatus("عادل در حال بررسی پرسش شماست...");
+
+  try {
+    const { data, error } = await sb.functions.invoke(
+      "ask-adel",
+      {
+        body: {
+          message,
+          conversationId: currentConversationId
+        }
+      }
+    );
+
+    if (error) throw error;
+
+    if (data?.conversationId) {
+      currentConversationId = data.conversationId;
+    }
+
+    const answer =
+      data?.answer ||
+      data?.reply ||
+      data?.response ||
+      data?.message;
+
+    if (!answer) {
+      throw new Error("پاسخی از سرور دریافت نشد.");
+    }
+
+    addAdelMessage(answer, "assistant");
+    setAdelStatus("");
+
+  } catch (error) {
+    console.error("Adel error:", error);
+
+    setAdelStatus(
+      "دریافت پاسخ با مشکل مواجه شد. لطفاً دوباره تلاش کن.",
+      true
+    );
+
+  } finally {
+    adelInput.disabled = false;
+
+    if (adelSendBtn) adelSendBtn.disabled = false;
+
+    adelInput.focus();
+  }
+});
+
+// ==========================================
+// 8. درخواست بررسی توسط وکیل
+// ==========================================
+
+const lawyerModal = $("lawyerModal");
+const lawyerForm = $("lawyerForm");
+const lawyerStatus = $("lawyerStatus");
+
+function openLawyerModal() {
+  showElement(lawyerModal);
+  document.body.style.overflow = "hidden";
+}
+
+function closeLawyerModal() {
+  hideElement(lawyerModal);
+  document.body.style.overflow = "";
+}
+
+$("openLawyerBtn")?.addEventListener("click", openLawyerModal);
+$("openLawyerServiceBtn")?.addEventListener("click", openLawyerModal);
+$("openLawyerProfileBtn")?.addEventListener("click", openLawyerModal);
+
+$("closeAdelBtn")?.addEventListener("click", closeAdelModal);
+$("closeLawyerBtn")?.addEventListener("click", closeLawyerModal);
+
+function setLawyerStatus(message, isError = false) {
+  if (!lawyerStatus) return;
+
+  lawyerStatus.textContent = message;
+  lawyerStatus.classList.toggle("error", isError);
+}
+
+lawyerForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const user = await getCurrentUser();
+
+  if (!user) {
+    closeLawyerModal();
+    openAuthModal();
+    setAuthMessage(
+      "برای ثبت درخواست ابتدا وارد حساب کاربری شو."
+    );
+    return;
+  }
+
+  const subject = $("lawyerSubject")?.value.trim();
+  const category = $("lawyerCategory")?.value;
+  const description = $("lawyerDescription")?.value.trim();
+
+  if (!subject || !description) {
+    setLawyerStatus("لطفاً اطلاعات درخواست را کامل کن.", true);
+    return;
+  }
+
+  setLawyerStatus("در حال ثبت درخواست...");
+
+  const { error } = await sb
+    .from("consultation_requests")
+    .insert({
+      user_id: user.id,
+      kind: "review",
+      subject,
+      details:
+        "حوزه حقوقی: " + (category || "مشخص نشده") +
+        "\n\nشرح درخواست:\n" + description
+    });
+
+  if (error) {
+    console.error("Lawyer request error:", error);
+
+    setLawyerStatus(
+      "ثبت درخواست انجام نشد. لطفاً دوباره تلاش کن.",
+      true
+    );
+
+    return;
+  }
+
+  lawyerForm.reset();
+
+  setLawyerStatus(
+    "درخواست شما با موفقیت ثبت شد."
+  );
+});
+
+// ==========================================
+// 9. راه‌اندازی اولیه
+// ==========================================
+
+async function initializeApp() {
+  const { data, error } = await sb.auth.getSession();
+
+  if (error) {
+    console.error("Session error:", error);
+    return;
+  }
+
+  renderAuthState(data.session);
+}
+
+initializeApp();
