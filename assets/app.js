@@ -343,8 +343,13 @@ function closeAdelModal() {
   document.body.style.overflow = "";
 }
 
-$("openAdelBtn")?.addEventListener("click", openAdelModal);
-$("openAdelServiceBtn")?.addEventListener("click", openAdelModal);
+$("openAdelBtn")?.addEventListener("click", () => {
+  window.location.href = "adel.html";
+});
+
+$("openAdelServiceBtn")?.addEventListener("click", () => {
+  window.location.href = "adel.html";
+});
 
 function addAdelMessage(message, role = "assistant") {
   if (!adelMessages) return;
