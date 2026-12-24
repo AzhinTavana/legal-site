@@ -1,0 +1,647 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#19080f">
+  <title>گفت‌وگو با عادل | مشاور حقوق</title>
+
+  <link rel="stylesheet" href="assets/style.css">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 80% 0%, rgba(166,112,83,.13), transparent 40%),
+        #19080f;
+      color: #f5eee8;
+    }
+
+    .adel-app {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .adel-topbar {
+      height: 76px;
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,.09);
+      background: rgba(25,8,15,.8);
+    }
+
+    .adel-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .adel-brand-mark {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #c9a96e;
+      color: #19080f;
+      font-size: 21px;
+    }
+
+    .adel-topbar a {
+      color: #d7c6b5;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .adel-layout {
+      flex: 1;
+      width: min(1450px, 100%);
+      margin: auto;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 22px;
+      min-height: calc(100vh - 76px);
+    }
+
+    .adel-sidebar,
+    .adel-chat {
+      border: 1px solid rgba(255,255,255,.09);
+      background: rgba(255,255,255,.035);
+      border-radius: 20px;
+    }
+
+    .adel-sidebar {
+      padding: 22px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .new-chat {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid rgba(201,169,110,.55);
+      border-radius: 12px;
+      background: rgba(201,169,110,.12);
+      color: #e8ca91;
+      font: inherit;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .new-chat:hover {
+      background: rgba(201,169,110,.22);
+    }
+
+    .history-title {
+      margin: 28px 8px 14px;
+      color: #a99a91;
+      font-size: 12px;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      overflow-y: auto;
+    }
+
+    .history-item {
+      width: 100%;
+      padding: 12px;
+      text-align: right;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: #d8ccc5;
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .history-item:hover,
+    .history-item.active {
+      background: rgba(255,255,255,.07);
+      color: #e8ca91;
+    }
+
+    .sidebar-note {
+      margin-top: auto;
+      padding: 15px 10px 0;
+      color: #93847e;
+      font-size: 11px;
+      line-height: 2;
+    }
+
+    .adel-chat {
+      min-height: 650px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      min-height: 88px;
+      padding: 18px 26px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .adel-avatar {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(145deg,#e1c68f,#a9854e);
+      color: #26120f;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .chat-header h1 {
+      margin: 0 0 5px;
+      font-size: 17px;
+    }
+
+    .online-status {
+      color: #a9b69a;
+      font-size: 11px;
+    }
+
+    .chat-header-info {
+      flex: 1;
+    }
+
+    .chat-header small {
+      color: #a99a91;
+      font-size: 11px;
+    }
+
+    .messages {
+      flex: 1;
+      min-height: 420px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      overflow-y: auto;
+    }
+
+    .welcome {
+      max-width: 560px;
+      margin: auto;
+      text-align: center;
+      padding: 30px 15px;
+    }
+
+    .welcome-symbol {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 22px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(201,169,110,.4);
+      border-radius: 50%;
+      color: #d8b878;
+      font-size: 34px;
+    }
+
+    .welcome h2 {
+      font-size: 23px;
+      margin-bottom: 12px;
+    }
+
+    .welcome p {
+      color: #b6a8a0;
+      line-height: 2.2;
+      font-size: 14px;
+    }
+
+    .bubble {
+      max-width: min(75%, 700px);
+      width: fit-content;
+      padding: 15px 19px;
+      border-radius: 16px;
+      line-height: 2.1;
+      font-size: 14px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .bubble.assistant {
+      align-self: flex-start;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.08);
+      border-bottom-right-radius: 4px;
+    }
+
+    .bubble.mine {
+      align-self: flex-end;
+      background: rgba(201,169,110,.17);
+      border: 1px solid rgba(201,169,110,.22);
+      border-bottom-left-radius: 4px;
+    }
+
+    .chat-status {
+      min-height: 24px;
+      padding: 0 28px;
+      color: #c9a96e;
+      font-size: 12px;
+    }
+
+    .chat-status.error {
+      color: #e69b9b;
+    }
+
+    .chat-input-area {
+      padding: 18px 24px 12px;
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+
+    .chat-form {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      padding: 10px;
+      border: 1px solid rgba(201,169,110,.35);
+      border-radius: 16px;
+      background: rgba(0,0,0,.2);
+    }
+
+    .chat-form textarea {
+      flex: 1;
+      min-height: 48px;
+      max-height: 150px;
+      resize: vertical;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: #fff;
+      padding: 12px;
+      font: inherit;
+      font-size: 14px;
+    }
+
+    .chat-form textarea::placeholder {
+      color: #9c8c84;
+    }
+
+    .send-btn {
+      min-width: 105px;
+      height: 46px;
+      border: 0;
+      border-radius: 11px;
+      background: #c9a96e;
+      color: #21100e;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .send-btn:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .disclaimer {
+      padding: 12px 5px 5px;
+      color: #93847e;
+      text-align: center;
+      font-size: 10px;
+      line-height: 1.9;
+    }
+
+    @media (max-width: 800px) {
+      .adel-layout {
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+
+      .adel-sidebar {
+        order: 2;
+      }
+
+      .adel-chat {
+        min-height: 70vh;
+      }
+
+      .history-list {
+        max-height: 180px;
+      }
+
+      .messages {
+        padding: 20px 14px;
+      }
+
+      .bubble {
+        max-width: 90%;
+      }
+
+      .chat-header {
+        padding: 15px;
+      }
+
+      .chat-input-area {
+        padding: 12px;
+      }
+
+      .send-btn {
+        min-width: 75px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="adel-app">
+
+    <header class="adel-topbar">
+      <div class="adel-brand">
+        <span class="adel-brand-mark">ع</span>
+        <span>مشاور حقوق</span>
+      </div>
+      <a href="index.html">بازگشت به صفحه اصلی ←</a>
+    </header>
+
+    <main class="adel-layout">
+
+      <aside class="adel-sidebar">
+        <button class="new-chat" id="newChatBtn">
+          + گفت‌وگوی جدید
+        </button>
+
+        <p class="history-title">گفت‌وگوهای اخیر</p>
+
+        <div class="history-list" id="historyList">
+          <p class="sidebar-note">در حال دریافت تاریخچه...</p>
+        </div>
+
+        <p class="sidebar-note">
+          عادل یک دستیار هوشمند برای راهنمایی عمومی در موضوعات حقوقی است.
+        </p>
+      </aside>
+
+      <section class="adel-chat">
+
+        <header class="chat-header">
+          <div class="adel-avatar">ع</div>
+          <div class="chat-header-info">
+            <h1>عادل</h1>
+            <span class="online-status">● دستیار هوشمند حقوقی</span>
+          </div>
+          <small>مشاور حقوق</small>
+        </header>
+
+        <div class="messages" id="adelMessages">
+          <div class="welcome" id="welcomeBox">
+            <div class="welcome-symbol">ع</div>
+            <h2>سلام، من عادل هستم.</h2>
+            <p>
+              در زمینه مسائل عمومی حقوقی سؤالت رو مطرح کن.
+              تلاش می‌کنم با زبانی ساده و قابل فهم راهنماییت کنم.
+            </p>
+          </div>
+        </div>
+
+        <div class="chat-status" id="adelStatus" aria-live="polite"></div>
+
+        <div class="chat-input-area">
+          <form class="chat-form" id="adelForm">
+            <textarea
+              id="adelInput"
+              placeholder="سؤال حقوقی خودت رو اینجا بنویس..."
+              rows="2"
+              required
+            ></textarea>
+
+            <button class="send-btn" id="adelSendBtn" type="submit">
+              ارسال سؤال
+            </button>
+          </form>
+
+          <p class="disclaimer">
+            پاسخ‌های عادل جنبه آموزشی و اطلاع‌رسانی دارند و جایگزین مشاوره تخصصی وکیل نیستند.
+            برای بررسی دقیق پرونده، از خدمات وکیل استفاده کن.
+          </p>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/config.js"></script>
+
+  <script>
+    const sb = window.supabase.createClient(
+      window.APP_CONFIG.SUPABASE_URL,
+      window.APP_CONFIG.SUPABASE_KEY
+    );
+
+    const messagesBox = document.getElementById("adelMessages");
+    const input = document.getElementById("adelInput");
+    const form = document.getElementById("adelForm");
+    const sendBtn = document.getElementById("adelSendBtn");
+    const statusBox = document.getElementById("adelStatus");
+    const historyList = document.getElementById("historyList");
+
+    let currentConversationId = null;
+    let currentUser = null;
+
+    function setStatus(message, isError = false) {
+      statusBox.textContent = message;
+      statusBox.classList.toggle("error", isError);
+    }
+
+    function addMessage(message, role) {
+      document.getElementById("welcomeBox")?.remove();
+
+      const bubble = document.createElement("div");
+      bubble.className = "bubble " + role;
+      bubble.textContent = message;
+
+      messagesBox.appendChild(bubble);
+      messagesBox.scrollTop = messagesBox.scrollHeight;
+    }
+
+    function showWelcome() {
+      messagesBox.innerHTML = `
+        <div class="welcome" id="welcomeBox">
+          <div class="welcome-symbol">ع</div>
+          <h2>سلام، من عادل هستم.</h2>
+          <p>
+            در زمینه مسائل عمومی حقوقی سؤالت رو مطرح کن.
+            تلاش می‌کنم با زبانی ساده و قابل فهم راهنماییت کنم.
+          </p>
+        </div>
+      `;
+    }
+
+    async function loadHistory() {
+      const { data, error } = await sb
+        .from("ai_conversations")
+        .select("id, title, created_at")
+        .eq("user_id", currentUser.id)
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        historyList.textContent = "دریافت تاریخچه ممکن نیست.";
+        return;
+      }
+
+      if (!data || !data.length) {
+        historyList.textContent = "هنوز گفت‌وگویی ثبت نشده است.";
+        return;
+      }
+
+      historyList.innerHTML = "";
+
+      data.forEach((conversation) => {
+        const button = document.createElement("button");
+        button.className = "history-item";
+        button.textContent = conversation.title || "گفت‌وگوی بدون عنوان";
+
+        button.addEventListener("click", () => {
+          loadConversation(conversation.id, button);
+        });
+
+        historyList.appendChild(button);
+      });
+    }
+
+    async function loadConversation(id, selectedButton) {
+      currentConversationId = id;
+
+      document.querySelectorAll(".history-item").forEach((item) => {
+        item.classList.toggle("active", item === selectedButton);
+      });
+
+      messagesBox.innerHTML = '<p>در حال دریافت گفت‌وگو...</p>';
+
+      const { data, error } = await sb
+        .from("ai_messages")
+        .select("role, content")
+        .eq("conversation_id", id)
+        .order("created_at", { ascending: true });
+
+      if (error) {
+        messagesBox.textContent = "دریافت پیام‌ها با مشکل مواجه شد.";
+        return;
+      }
+
+      messagesBox.innerHTML = "";
+
+      if (!data || !data.length) {
+        showWelcome();
+        return;
+      }
+
+      data.forEach((message) => {
+        addMessage(
+          message.content,
+          message.role === "user" ? "mine" : "assistant"
+        );
+      });
+    }
+
+    document.getElementById("newChatBtn").addEventListener("click", () => {
+      currentConversationId = null;
+
+      document.querySelectorAll(".history-item").forEach((item) => {
+        item.classList.remove("active");
+      });
+
+      showWelcome();
+      setStatus("");
+      input.value = "";
+      input.focus();
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const message = input.value.trim();
+      if (!message) return;
+
+      addMessage(message, "mine");
+
+      input.value = "";
+      input.disabled = true;
+      sendBtn.disabled = true;
+
+      setStatus("عادل در حال بررسی پرسش شماست...");
+
+      try {
+        const { data, error } = await sb.functions.invoke(
+          "ask-adel",
+          {
+            body: {
+              message,
+              conversationId: currentConversationId
+            }
+          }
+        );
+
+        if (error) throw error;
+
+        if (data?.conversationId) {
+          currentConversationId = data.conversationId;
+        }
+
+        const answer =
+          data?.answer ||
+          data?.reply ||
+          data?.response ||
+          data?.message;
+
+        if (!answer) {
+          throw new Error("پاسخی از سرور دریافت نشد.");
+        }
+
+        addMessage(answer, "assistant");
+        setStatus("");
+
+        await loadHistory();
+
+      } catch (error) {
+        console.error("Adel error:", error);
+        setStatus(
+          "دریافت پاسخ با مشکل مواجه شد. لطفاً دوباره تلاش کن.",
+          true
+        );
+      } finally {
+        input.disabled = false;
+        sendBtn.disabled = false;
+        input.focus();
+      }
+    });
+
+    async function initAdel() {
+      const { data, error } = await sb.auth.getUser();
+
+      if (error || !data.user) {
+        window.location.href = "index.html";
+        return;
+      }
+
+      currentUser = data.user;
+      await loadHistory();
+    }
+
+    initAdel();
+  </script>
+</body>
+</html>
