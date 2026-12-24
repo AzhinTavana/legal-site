@@ -464,6 +464,9 @@ $("openLawyerServiceBtn")?.addEventListener("click", openLawyerModal);
 $("openLawyerProfileBtn")?.addEventListener("click", openLawyerModal);
 
 $("closeAdelBtn")?.addEventListener("click", closeAdelModal);
+document.querySelectorAll("[data-close-adel]").forEach((element) => {
+  element.addEventListener("click", closeAdelModal);
+});
 $("closeLawyerBtn")?.addEventListener("click", closeLawyerModal);
 
 function setLawyerStatus(message, isError = false) {
