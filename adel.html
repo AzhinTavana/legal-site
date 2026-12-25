@@ -84,6 +84,45 @@ body{background:radial-gradient(ellipse at 12% 80%,rgba(166,112,83,.22),transpar
 .disclaimer{margin:5px 4px 0;color:#9e8a7e;text-align:center;font-size:8px;line-height:1.55}
 @media(max-width:1050px) and (min-width:801px){.adel-layout{grid-template-columns:minmax(165px,180px) minmax(0,1fr);padding:16px;gap:14px}.adel-sidebar{padding:12px 10px}.legal-ai-intro strong{font-size:12px}.dictionary-link{font-size:10px;padding:10px 8px;gap:7px}.history-folder-toggle{font-size:11px;padding:10px 8px}}
 @media(max-width:800px){.adel-topbar{flex-basis:42px;height:42px;padding:0 12px}.adel-brand{font-size:13px}.adel-brand-mark{width:30px;height:30px}.adel-brand-copy strong{font-size:13px}.adel-brand-copy small{font-size:8px}.adel-layout{display:block;padding:8px;height:calc(100% - 42px)}.adel-sidebar{display:none}.adel-chat{height:100%;border-radius:17px}.messages{padding:8px 13px}.bubble{max-width:90%}.chat-input-area{padding:7px}.chat-form{gap:6px}.chat-form textarea{min-height:32px;max-height:68px;padding:6px 8px}.send-btn{min-width:72px;height:34px;font-size:10px}.disclaimer{font-size:7px}}
+
+/* Final compact visual refinements */
+.adel-brand{gap:5px}
+.adel-brand-copy{gap:0;line-height:1.15}
+.adel-brand-copy strong{font-size:13px;line-height:1.15}
+.adel-brand-copy small{font-size:8px;line-height:1.15}
+.legal-ai-intro{display:none!important}
+.adel-sidebar{padding:10px 9px;gap:7px}
+.new-chat{min-height:34px!important;height:34px;padding:5px 8px!important;font-size:10px!important;border-radius:9px}
+.dictionary-link{min-height:36px;margin-top:0;padding:6px 8px;font-size:9px;gap:6px;border-radius:9px}
+.dictionary-link svg{width:16px;height:16px}
+.history-folder{margin-top:0;border-radius:9px}
+.history-folder-toggle{padding:8px 7px;font-size:9px;gap:5px}
+.history-folder-toggle .folder-label{gap:6px}
+.history-folder-toggle svg{width:15px;height:15px}
+.history-folder-content{padding:2px 4px 5px}
+.history-item{padding:7px 6px;font-size:9px;border-radius:7px}
+.history-list{gap:3px}
+.sidebar-note{display:none!important}
+.welcome{padding:0 10px;margin:auto}
+.welcome-symbol{width:64px;height:64px;margin:0 auto 13px;border:1px solid rgba(201,169,110,.48);border-radius:22px;background:radial-gradient(circle at 35% 25%,rgba(226,190,126,.18),transparent 65%),linear-gradient(145deg,rgba(117,57,43,.4),rgba(38,11,19,.65));box-shadow:0 8px 26px rgba(0,0,0,.18),0 0 24px rgba(211,169,99,.08);color:#e2c184}
+.welcome-symbol svg{width:43px;height:43px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.messages{padding-top:4px;padding-bottom:4px}
+.chat-input-area{padding:5px 14px 5px}
+.chat-form{align-items:center;gap:6px;padding:4px;border-radius:12px}
+.chat-form textarea{min-height:27px;max-height:58px;padding:5px 8px;font-size:11px;line-height:1.5}
+.send-btn{min-width:36px;width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;padding:0;border-radius:50%;background:linear-gradient(145deg,#e1c58b,#b58a4d);color:#26120f}
+.send-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transform:rotate(0deg)}
+.send-btn:hover{transform:translateY(-2px) scale(1.04)}
+.disclaimer{font-size:7px;margin-top:3px}
+@media(max-width:800px){
+ .adel-sidebar{display:none}
+ .chat-input-area{padding:5px}
+ .chat-form textarea{min-height:26px;max-height:54px}
+ .send-btn{width:34px;height:34px;flex-basis:34px;min-width:34px}
+ .welcome-symbol{width:56px;height:56px}
+ .welcome-symbol svg{width:37px;height:37px}
+}
+
 </style>
 </head>
 
@@ -101,20 +140,6 @@ body{background:radial-gradient(ellipse at 12% 80%,rgba(166,112,83,.22),transpar
     <main class="adel-layout">
 
       <aside class="adel-sidebar">
-        <div class="legal-ai-intro">
-          <div class="legal-ai-mark" aria-hidden="true">
-            <svg viewBox="0 0 48 48">
-              <path d="M24 5 39 11v11c0 10-6.5 16.5-15 21C15.5 38.5 9 32 9 22V11L24 5Z"/>
-              <path d="M18 19.5c0-3.1 2.4-5.5 5.5-5.5 2.4 0 4.5 1.5 5.2 3.7 2.6.1 4.6 2.2 4.6 4.8 0 2.3-1.6 4.2-3.8 4.7-.5 2.5-2.7 4.3-5.3 4.3-2.1 0-3.9-1.2-4.8-3"/>
-              <path d="M24 14v18M18 21h6m0 5h7"/>
-              <circle cx="18" cy="21" r="1.5"/><circle cx="31" cy="26" r="1.5"/>
-              <path d="m34.5 10 1.2 2.5 2.8 1.1-2.8 1.1-1.2 2.6-1.1-2.6-2.6-1.1 2.6-1.1 1.1-2.5Z"/>
-            </svg>
-          </div>
-          <strong>عادل، دستیار حقوقی هوشمند</strong>
-          <span>پاسخ‌گویی هوشمند به پرسش‌های عمومی حقوقی</span>
-        </div>
-
         <button class="new-chat" id="newChatBtn">
           <span aria-hidden="true">＋</span> گفت‌وگوی جدید
         </button>
@@ -145,16 +170,20 @@ body{background:radial-gradient(ellipse at 12% 80%,rgba(166,112,83,.22),transpar
           </div>
         </div>
 
-        <p class="sidebar-note">
-          عادل یک دستیار هوشمند برای راهنمایی عمومی در موضوعات حقوقی است.
-        </p>
       </aside>
 
       <section class="adel-chat">
 
         <div class="messages" id="adelMessages">
           <div class="welcome" id="welcomeBox">
-            <div class="welcome-symbol">ع</div>
+            <div class="welcome-symbol" aria-hidden="true">
+              <svg viewBox="0 0 48 48">
+                <path d="M24 4 39 10v12c0 10-6.5 17-15 22C15.5 39 9 32 9 22V10L24 4Z"/>
+                <path d="M18 20c0-3 2.4-5.3 5.3-5.3 2.5 0 4.5 1.5 5.2 3.7 2.5.2 4.4 2.2 4.4 4.7 0 2.2-1.5 4-3.6 4.6-.6 2.4-2.7 4.1-5.2 4.1-2 0-3.8-1.1-4.7-2.9"/>
+                <path d="M24 14.8v17M18 21h6m0 5h7"/>
+                <circle cx="18" cy="21" r="1.3"/><circle cx="31" cy="26" r="1.3"/>
+              </svg>
+            </div>
             <h2>سلام، من عادل هستم.</h2>
             <p>
               در زمینه مسائل عمومی حقوقی سؤالت رو مطرح کن.
@@ -174,8 +203,11 @@ body{background:radial-gradient(ellipse at 12% 80%,rgba(166,112,83,.22),transpar
               required
             ></textarea>
 
-            <button class="send-btn" id="adelSendBtn" type="submit">
-              ارسال سؤال
+            <button class="send-btn" id="adelSendBtn" type="submit" aria-label="ارسال پیام" title="ارسال پیام">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 3 10.8 13.2"/>
+                <path d="m21 3-6.5 18-3.7-7.3L3.5 10 21 3Z"/>
+              </svg>
             </button>
           </form>
 
@@ -236,7 +268,14 @@ body{background:radial-gradient(ellipse at 12% 80%,rgba(166,112,83,.22),transpar
     function showWelcome() {
       messagesBox.innerHTML = `
         <div class="welcome" id="welcomeBox">
-          <div class="welcome-symbol">ع</div>
+          <div class="welcome-symbol" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M24 4 39 10v12c0 10-6.5 17-15 22C15.5 39 9 32 9 22V10L24 4Z"/>
+              <path d="M18 20c0-3 2.4-5.3 5.3-5.3 2.5 0 4.5 1.5 5.2 3.7 2.5.2 4.4 2.2 4.4 4.7 0 2.2-1.5 4-3.6 4.6-.6 2.4-2.7 4.1-5.2 4.1-2 0-3.8-1.1-4.7-2.9"/>
+              <path d="M24 14.8v17M18 21h6m0 5h7"/>
+              <circle cx="18" cy="21" r="1.3"/><circle cx="31" cy="26" r="1.3"/>
+            </svg>
+          </div>
           <h2>سلام، من عادل هستم.</h2>
           <p>
             در زمینه مسائل عمومی حقوقی سؤالت رو مطرح کن.
