@@ -184,7 +184,7 @@ body{
 .adel-sidebar{padding:42px 20px 20px;gap:12px;background:linear-gradient(160deg,rgba(49,9,17,.80),rgba(22,4,10,.88));border-color:rgba(207,158,91,.38)}
 .adel-sidebar .side-action{height:48px;min-height:48px;width:100%;display:flex;align-items:center;gap:12px;padding:0 15px;border:1px solid rgba(207,158,91,.45);border-radius:15px;background:linear-gradient(110deg,rgba(110,43,35,.30),rgba(40,8,16,.50));color:#e9c98e;text-decoration:none;font:inherit;font-size:13px;cursor:pointer;transition:all .22s}
 .adel-sidebar .side-action:hover{border-color:#d8b274;background:rgba(164,103,63,.20);transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.18)}
-.adel-sidebar .side-icon{width:22px;height:22px;display:inline-grid;place-items:center;flex:none;color:#e3bd7b;font-size:20px}
+.adel-sidebar .side-icon{width:22px;height:22px;display:inline-grid;place-items:center;flex:none;color:#e3bd7b;font-size:20px;line-height:1;vertical-align:middle;transform:translateY(-1px)}
 .adel-sidebar .history-folder{margin:0;border:0;background:transparent;overflow:visible}
 .adel-sidebar .history-folder-toggle{justify-content:space-between}
 .adel-sidebar .history-folder-toggle .folder-label{display:flex;align-items:center;gap:12px}
@@ -210,7 +210,7 @@ body{
 .history-dialog-head button{width:32px;height:32px;border:1px solid rgba(218,180,116,.3);border-radius:50%;background:transparent;color:#e8c78b;font-size:22px;cursor:pointer}
 .history-dialog .history-list{overflow:auto;min-height:70px}
 .history-dialog .history-item{padding:12px;border:1px solid rgba(218,180,116,.12);font-size:12px}
-@media(max-width:800px){.adel-layout{display:flex;flex-direction:column;padding:8px}.adel-sidebar{display:flex;flex-direction:row;flex-wrap:wrap;flex:0 0 auto;padding:7px;gap:5px;border-radius:13px}.adel-sidebar .side-action{width:auto;flex:1 1 44%;height:34px;min-height:34px;padding:0 8px;font-size:10px;gap:5px}.adel-sidebar .side-icon{font-size:15px;width:17px}.adel-chat{flex:1;min-height:0}.welcome-symbol{width:100px;height:100px}.welcome-symbol svg{width:80px;height:80px}.welcome h2{font-size:20px}.welcome p{font-size:12px}.chat-form textarea{font-size:12px}.send-btn{width:42px;height:42px;min-width:42px;flex-basis:42px}}
+@media(max-width:800px){.adel-layout{display:flex;flex-direction:column;padding:8px}.adel-sidebar{display:flex;flex-direction:row;flex-wrap:wrap;flex:0 0 auto;padding:7px;gap:5px;border-radius:13px}.adel-sidebar .side-action{width:auto;flex:1 1 44%;height:34px;min-height:34px;padding:0 8px;font-size:10px;gap:5px}.adel-sidebar .side-icon{font-size:15px;width:17px;height:17px;line-height:1;transform:translateY(-1px)}.adel-chat{flex:1;min-height:0}.welcome-symbol{width:100px;height:100px}.welcome-symbol svg{width:80px;height:80px}.welcome h2{font-size:20px}.welcome p{font-size:12px}.chat-form textarea{font-size:12px}.send-btn{width:42px;height:42px;min-width:42px;flex-basis:42px}}
 
 
 .sidebar-emblem{width:88px;height:88px;flex:0 0 88px;margin:0 auto 18px;display:grid;place-items:center;border:1px solid rgba(218,180,116,.42);border-radius:50%;color:#e7bd77;background:radial-gradient(circle,rgba(161,99,51,.24),rgba(40,8,16,.22) 70%);box-shadow:0 0 0 8px rgba(218,180,116,.035),0 0 30px rgba(218,180,116,.13);animation:emblemFloat 6s ease-in-out infinite}
@@ -233,7 +233,7 @@ body{
  .sidebar-emblem{width:66px!important;height:66px!important;flex-basis:66px!important;margin:0 auto 7px!important}
  .sidebar-emblem img{width:94px!important;height:94px!important}
  .adel-sidebar .side-action{height:35px!important;min-height:35px!important;padding:0 9px!important;gap:7px!important;border-radius:10px!important;font-size:10px!important}
- .adel-sidebar .side-icon{width:17px!important;height:17px!important;font-size:15px!important}
+ .adel-sidebar .side-icon{width:17px!important;height:17px!important;font-size:15px!important;line-height:1!important;transform:translateY(-1px)}
  .adel-sidebar .history-folder{margin:0!important}
  .adel-sidebar .history-folder-toggle{padding:0 9px!important;font-size:10px!important}
  .adel-chat{min-height:0!important}
@@ -391,7 +391,8 @@ body{
   .adel-chat{height:100vh!important;height:100dvh!important;border:0!important;border-radius:0!important;position:relative!important}
   .mobile-menu-btn{display:grid;place-items:center;position:absolute;z-index:32;top:12px;right:12px;width:39px;height:39px;border:1px solid rgba(218,180,116,.48);border-radius:12px;background:rgba(38,12,18,.88);color:#e8ca91;font-size:19px;cursor:pointer;backdrop-filter:blur(10px)}
   .mobile-menu.open{position:absolute;z-index:31;top:58px;right:12px;display:grid;grid-template-columns:1fr;gap:4px;width:min(235px,calc(100vw - 24px));padding:8px;border:1px solid rgba(218,180,116,.35);border-radius:13px;background:linear-gradient(155deg,#4b1b20,#1b080e);box-shadow:0 14px 35px rgba(0,0,0,.4)}
-  .mobile-menu a,.mobile-menu button{display:block;width:100%;padding:11px 12px;border:0;border-radius:8px;background:transparent;color:#ead6b8;text-align:right;text-decoration:none;font:inherit;font-size:12px;cursor:pointer}
+  .mobile-menu a,.mobile-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border:0;border-radius:8px;background:transparent;color:#ead6b8;text-align:right;text-decoration:none;font:inherit;font-size:12px;cursor:pointer}
+  .mobile-menu .menu-icon{width:22px;height:22px;flex:0 0 22px;display:inline-grid;place-items:center;line-height:1;font-size:18px;transform:translateY(-1px)}
   .mobile-menu a:active,.mobile-menu button:active,.mobile-menu a:hover,.mobile-menu button:hover{background:rgba(218,180,116,.12);color:#f3d49a}
 }
 
@@ -474,11 +475,11 @@ body{
         <button class="side-action new-chat" id="newChatBtn" type="button"><span class="side-icon">＋</span>گفت‌وگوی جدید</button>
         <a class="side-action" href="dashboard.html"><span class="side-icon">▦</span>پنل من</a>
 
-        <a class="side-action dictionary-link" href="index.html#glossary" title="رفتن به دیکشنری حقوقی"><span class="side-icon">▤</span>
+        <a class="side-action dictionary-link" href="index.html#glossary" title="رفتن به دیکشنری حقوقی"><span class="side-icon">📚</span>
 دیکشنری حقوقی
         </a>
 
-        <a class="side-action" href="index.html#profile"><span class="side-icon">♧</span>ارتباط با وکیل</a>
+        <a class="side-action" href="index.html#profile"><span class="side-icon">☎</span>ارتباط با وکیل</a>
         <div class="history-folder">
           <button class="side-action history-folder-toggle" id="historyFolderToggle" type="button" aria-expanded="false" aria-controls="historyModal">
             <span class="folder-label"><span class="side-icon">◷</span>تاریخچه گفتگو</span>
@@ -491,11 +492,11 @@ body{
       <section class="adel-chat">
         <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="باز کردن منو">☰</button>
         <nav class="mobile-menu" id="mobileMenu" aria-label="منوی چت عادل">
-          <button type="button" id="mobileNewChatBtn">＋ گفت‌وگوی جدید</button>
-          <a href="dashboard.html">▦ پنل من</a>
-          <a href="index.html#glossary">▤ دیکشنری حقوقی</a>
-          <a href="index.html#profile">♧ ارتباط با وکیل</a>
-          <button type="button" id="mobileHistoryBtn">◷ تاریخچه گفتگو</button>
+          <button type="button" id="mobileNewChatBtn"><span class="menu-icon">＋</span>گفت‌وگوی جدید</button>
+          <a href="dashboard.html"><span class="menu-icon">▦</span>پنل من</a>
+          <a href="index.html#glossary"><span class="menu-icon">📚</span>دیکشنری حقوقی</a>
+          <a href="index.html#profile"><span class="menu-icon">☎</span>ارتباط با وکیل</a>
+          <button type="button" id="mobileHistoryBtn"><span class="menu-icon">◷</span>تاریخچه گفتگو</button>
         </nav>
 
         <div class="messages" id="adelMessages">
