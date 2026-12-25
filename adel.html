@@ -190,6 +190,14 @@ body{
 .sidebar-emblem svg{width:70px;height:70px;filter:drop-shadow(0 0 7px rgba(236,177,91,.38))}
 @media(max-width:800px){.sidebar-emblem{width:40px;height:40px;flex-basis:40px;margin:0 4px 0 0}.sidebar-emblem svg{width:32px;height:32px}}
 
+
+/* Adel emblem artwork placement */
+.sidebar-emblem{width:58px;height:58px;flex:0 0 58px;margin:2px auto 9px;display:grid;place-items:center;border:1px solid rgba(218,180,116,.38);border-radius:50%;background:radial-gradient(circle,rgba(170,105,47,.18),rgba(25,7,12,.35));box-shadow:0 0 22px rgba(218,180,116,.11);overflow:hidden}
+.sidebar-emblem img{width:78px;height:78px;max-width:none;object-fit:contain;display:block}
+.welcome-symbol{width:142px!important;height:142px!important;margin:0 auto 15px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+.welcome-symbol img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 0 13px rgba(238,169,74,.22));animation:emblemFloat 6s ease-in-out infinite}
+@media(max-width:800px){.sidebar-emblem{display:none}.welcome-symbol{width:112px!important;height:112px!important}}
+
 </style>
 </head>
 
@@ -213,15 +221,7 @@ body{
     <main class="adel-layout">
 
       <aside class="adel-sidebar">
-<div class="sidebar-emblem" aria-label="نماد عادل">
-          <svg viewBox="0 0 100 100" aria-hidden="true">
-            <circle cx="50" cy="50" r="43" fill="none" stroke="currentColor" stroke-opacity=".48" stroke-width="1.2"/>
-            <path d="M47 24c-9-9-23-1-21 10-10 5-10 19 0 23-3 11 8 20 18 14 3-2 4-6 4-10V27c0-2 0-3-1-3Z" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M53 24c9-9 23-1 21 10 10 5 10 19 0 23 3 11-8 20-18 14-3-2-4-6-4-10V27c0-2 0-3 1-3Z" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M50 24v54M61 35h20M71 35l-10 20h20L71 35Zm-1 20c2 7 8 8 11 0M18 35h20M28 35 18 55h20L28 35Zm-10 20c2 7 8 8 11 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M28 58h20m24 0h-20" stroke="currentColor" stroke-width="2"/>
-          </svg>
-        </div>
+<div class="sidebar-emblem"><img src="assets/adel-emblem.svg" alt="نماد هوش مصنوعی حقوقی عادل"></div>
         <button class="side-action new-chat" id="newChatBtn" type="button"><span class="side-icon">＋</span>گفت‌وگوی جدید</button>
         <a class="side-action" href="dashboard.html"><span class="side-icon">▦</span>پنل من</a>
 
@@ -243,13 +243,7 @@ body{
 
         <div class="messages" id="adelMessages">
           <div class="welcome" id="welcomeBox">
-            <div class="welcome-symbol" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true">
-  <circle cx="50" cy="50" r="43" fill="none" stroke="currentColor" stroke-opacity=".48" stroke-width="1.2"/>
-  <path d="M47 24c-9-9-23-1-21 10-10 5-10 19 0 23-3 11 8 20 18 14 3-2 4-6 4-10V27c0-2 0-3-1-3Z" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M53 24c9-9 23-1 21 10 10 5 10 19 0 23 3 11-8 20-18 14-3-2-4-6-4-10V27c0-2 0-3 1-3Z" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M50 24v54M61 35h20M71 35l-10 20h20L71 35Zm-1 20c2 7 8 8 11 0M18 35h20M28 35 18 55h20L28 35Zm-10 20c2 7 8 8 11 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M28 58h20m24 0h-20" stroke="currentColor" stroke-width="2"/>
-</svg></div>
+            <div class="welcome-symbol"><img src="assets/adel-emblem.svg" alt="نماد عادل"></div>
             <h2>سلام، من عادل هستم.</h2>
             <p>
               در زمینه مسائل عمومی حقوقی سؤالت رو مطرح کن.
