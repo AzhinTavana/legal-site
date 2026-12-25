@@ -55,6 +55,15 @@ body{background:radial-gradient(ellipse at 12% 80%,rgba(166,112,83,.22),transpar
 .dictionary-link:hover{transform:translateY(-2px);border-color:rgba(218,180,116,.65);background:rgba(201,169,110,.13)}
 .dictionary-link svg{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .history-list{display:flex;flex-direction:column;gap:7px;overflow-y:auto;min-height:0}
+.history-row{display:flex;align-items:center;gap:5px;padding:2px;border-radius:10px;transition:background .18s}
+.history-row:hover{background:rgba(255,255,255,.055)}
+.history-row .history-item{flex:1;min-width:0;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.history-delete{width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;border:1px solid transparent;border-radius:8px;background:transparent;color:#bfa58f;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .18s,color .18s,background .18s,border-color .18s}
+.history-row:hover .history-delete,.history-row:focus-within .history-delete{opacity:1;pointer-events:auto}
+.history-delete:hover{color:#ffb4a9;background:rgba(160,45,45,.18);border-color:rgba(255,150,130,.28)}
+.history-delete svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:none){.history-delete{opacity:1;pointer-events:auto}}
+
 .history-item{width:100%;padding:11px 12px;text-align:right;border:0;border-radius:10px;background:transparent;color:#e0d1c5;font:inherit;font-size:12px;cursor:pointer}
 .history-item:hover,.history-item.active{background:rgba(255,255,255,.07);color:#e8ca91}
 .sidebar-note{margin-top:auto;padding:12px 8px 0;color:#a18d82;font-size:10px;line-height:1.9}
@@ -692,16 +701,52 @@ body{
       historyList.innerHTML = "";
 
       data.forEach((conversation) => {
+        const row = document.createElement("div");
+        row.className = "history-row";
+
         const button = document.createElement("button");
+        button.type = "button";
         button.className = "history-item";
         button.textContent = conversation.title || "گفت‌وگوی بدون عنوان";
-
+        button.title = button.textContent;
         button.addEventListener("click", () => {
           loadConversation(conversation.id, button);
           closeHistory();
         });
 
-        historyList.appendChild(button);
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "history-delete";
+        deleteButton.setAttribute("aria-label", "حذف این گفتگو");
+        deleteButton.title = "حذف گفتگو";
+        deleteButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14M10 10v6m4-6v6"/></svg>';
+        deleteButton.addEventListener("click", async (event) => {
+          event.stopPropagation();
+          const confirmed = window.confirm("این گفتگو برای همیشه حذف شود؟");
+          if (!confirmed) return;
+
+          deleteButton.disabled = true;
+          const { error } = await sb
+            .from("ai_conversations")
+            .delete()
+            .eq("id", conversation.id)
+            .eq("user_id", currentUser.id);
+
+          if (error) {
+            deleteButton.disabled = false;
+            window.alert("حذف گفتگو انجام نشد. لطفاً دوباره تلاش کن.");
+            return;
+          }
+
+          if (currentConversationId === conversation.id) {
+            currentConversationId = null;
+            showWelcome();
+          }
+          await loadHistory();
+        });
+
+        row.append(button, deleteButton);
+        historyList.appendChild(row);
       });
     }
 
