@@ -198,6 +198,44 @@ body{
 .welcome-symbol img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 0 13px rgba(238,169,74,.22));animation:emblemFloat 6s ease-in-out infinite}
 @media(max-width:800px){.sidebar-emblem{display:none}.welcome-symbol{width:112px!important;height:112px!important}}
 
+
+/* Compact layout correction requested */
+@media(min-width:801px){
+ .adel-layout{grid-template-columns: minmax(155px,178px) minmax(0,1fr)!important;gap:16px!important;padding:14px 28px!important}
+ .adel-sidebar{padding:14px 10px!important;gap:7px!important}
+ .sidebar-emblem{width:66px!important;height:66px!important;flex-basis:66px!important;margin:0 auto 7px!important}
+ .sidebar-emblem img{width:94px!important;height:94px!important}
+ .adel-sidebar .side-action{height:35px!important;min-height:35px!important;padding:0 9px!important;gap:7px!important;border-radius:10px!important;font-size:10px!important}
+ .adel-sidebar .side-icon{width:17px!important;height:17px!important;font-size:15px!important}
+ .adel-sidebar .history-folder{margin:0!important}
+ .adel-sidebar .history-folder-toggle{padding:0 9px!important;font-size:10px!important}
+ .adel-chat{min-height:0!important}
+ .messages{padding:8px 24px!important}
+ .welcome{max-width:570px!important;padding:0 12px!important}
+ .welcome-symbol{width:84px!important;height:84px!important;margin:0 auto 8px!important}
+ .welcome-symbol img{width:100%!important;height:100%!important}
+ .welcome h2{font-size:20px!important;margin:0 0 7px!important}
+ .welcome p{font-size:12px!important;line-height:1.75!important;max-width:520px!important}
+ .chat-input-area{width:min(780px,calc(100% - 44px))!important;margin:0 auto 10px!important;padding:5px 8px 4px!important;border:0!important;background:transparent!important}
+ .chat-form{padding:4px 7px!important;gap:6px!important;border-radius:13px!important}
+ .chat-form textarea{min-height:27px!important;max-height:48px!important;padding:5px 8px!important;font-size:11px!important;line-height:1.5!important}
+ .send-btn{width:36px!important;min-width:36px!important;height:36px!important;flex-basis:36px!important}
+ .send-btn svg{width:18px!important;height:18px!important}
+ .disclaimer{font-size:7px!important;margin-top:3px!important}
+}
+@media(max-width:800px){
+ .adel-layout{padding:8px!important}
+ .adel-sidebar{padding:7px!important;gap:5px!important}
+ .adel-sidebar .side-action{height:32px!important;min-height:32px!important;font-size:9px!important;padding:0 7px!important}
+ .adel-sidebar .side-icon{font-size:14px!important}
+ .welcome-symbol{width:66px!important;height:66px!important}
+ .welcome h2{font-size:18px!important}
+ .welcome p{font-size:11px!important}
+ .chat-input-area{padding:4px!important}
+ .chat-form textarea{min-height:26px!important;max-height:46px!important;font-size:11px!important}
+ .send-btn{width:33px!important;height:33px!important;min-width:33px!important;flex-basis:33px!important}
+}
+
 </style>
 </head>
 
