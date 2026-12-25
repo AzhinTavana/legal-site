@@ -185,6 +185,11 @@ body{
 .history-dialog .history-item{padding:12px;border:1px solid rgba(218,180,116,.12);font-size:12px}
 @media(max-width:800px){.adel-layout{display:flex;flex-direction:column;padding:8px}.adel-sidebar{display:flex;flex-direction:row;flex-wrap:wrap;flex:0 0 auto;padding:7px;gap:5px;border-radius:13px}.adel-sidebar .side-action{width:auto;flex:1 1 44%;height:34px;min-height:34px;padding:0 8px;font-size:10px;gap:5px}.adel-sidebar .side-icon{font-size:15px;width:17px}.adel-chat{flex:1;min-height:0}.welcome-symbol{width:100px;height:100px}.welcome-symbol svg{width:80px;height:80px}.welcome h2{font-size:20px}.welcome p{font-size:12px}.chat-form textarea{font-size:12px}.send-btn{width:42px;height:42px;min-width:42px;flex-basis:42px}}
 
+
+.sidebar-emblem{width:88px;height:88px;flex:0 0 88px;margin:0 auto 18px;display:grid;place-items:center;border:1px solid rgba(218,180,116,.42);border-radius:50%;color:#e7bd77;background:radial-gradient(circle,rgba(161,99,51,.24),rgba(40,8,16,.22) 70%);box-shadow:0 0 0 8px rgba(218,180,116,.035),0 0 30px rgba(218,180,116,.13);animation:emblemFloat 6s ease-in-out infinite}
+.sidebar-emblem svg{width:70px;height:70px;filter:drop-shadow(0 0 7px rgba(236,177,91,.38))}
+@media(max-width:800px){.sidebar-emblem{width:40px;height:40px;flex-basis:40px;margin:0 4px 0 0}.sidebar-emblem svg{width:32px;height:32px}}
+
 </style>
 </head>
 
@@ -208,6 +213,15 @@ body{
     <main class="adel-layout">
 
       <aside class="adel-sidebar">
+<div class="sidebar-emblem" aria-label="نماد عادل">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="43" fill="none" stroke="currentColor" stroke-opacity=".48" stroke-width="1.2"/>
+            <path d="M47 24c-9-9-23-1-21 10-10 5-10 19 0 23-3 11 8 20 18 14 3-2 4-6 4-10V27c0-2 0-3-1-3Z" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M53 24c9-9 23-1 21 10 10 5 10 19 0 23 3 11-8 20-18 14-3-2-4-6-4-10V27c0-2 0-3 1-3Z" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M50 24v54M61 35h20M71 35l-10 20h20L71 35Zm-1 20c2 7 8 8 11 0M18 35h20M28 35 18 55h20L28 35Zm-10 20c2 7 8 8 11 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M28 58h20m24 0h-20" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </div>
         <button class="side-action new-chat" id="newChatBtn" type="button"><span class="side-icon">＋</span>گفت‌وگوی جدید</button>
         <a class="side-action" href="dashboard.html"><span class="side-icon">▦</span>پنل من</a>
 
