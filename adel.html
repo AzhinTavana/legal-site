@@ -236,6 +236,36 @@ body{
  .send-btn{width:33px!important;height:33px!important;min-width:33px!important;flex-basis:33px!important}
 }
 
+
+/* Fix: keep the complete emblem inside its round frame */
+.adel-sidebar .sidebar-emblem{
+  width:66px!important;
+  height:66px!important;
+  min-width:66px!important;
+  flex:0 0 66px!important;
+  padding:4px!important;
+  box-sizing:border-box!important;
+  overflow:visible!important;
+  display:grid!important;
+  place-items:center!important;
+}
+.adel-sidebar .sidebar-emblem img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  transform:none!important;
+}
+@media(max-width:800px){
+ .adel-sidebar .sidebar-emblem{
+   width:40px!important;height:40px!important;min-width:40px!important;
+   flex-basis:40px!important;padding:2px!important;
+ }
+}
+
 </style>
 </head>
 
