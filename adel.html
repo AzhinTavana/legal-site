@@ -329,6 +329,31 @@ body{
  .chat-status{min-height:18px!important;padding:0 12px!important}
 }
 
+
+/* Safe Markdown formatting for Adel's answers */
+.bubble.markdown-body{text-align:right;white-space:normal!important;line-height:1.9!important}
+.bubble.markdown-body h1,.bubble.markdown-body h2,.bubble.markdown-body h3{
+  color:#f0d29a;font-weight:800;line-height:1.65;margin:15px 0 7px
+}
+.bubble.markdown-body h1{font-size:17px}
+.bubble.markdown-body h2{font-size:15px}
+.bubble.markdown-body h3{font-size:13px}
+.bubble.markdown-body p{margin:6px 0}
+.bubble.markdown-body strong{color:#ffe0a6;font-weight:800}
+.bubble.markdown-body em{color:#f0d8bd}
+.bubble.markdown-body ul,.bubble.markdown-body ol{margin:7px 0;padding-right:23px;padding-left:0}
+.bubble.markdown-body li{margin:4px 0;padding-right:2px}
+.bubble.markdown-body li::marker{color:#d9b879}
+.bubble.markdown-body blockquote{margin:9px 0;padding:7px 12px;border-right:3px solid #c69b5d;background:rgba(0,0,0,.13);color:#e4d1bd;border-radius:5px}
+.bubble.markdown-body code{padding:2px 6px;border-radius:5px;background:rgba(0,0,0,.28);color:#f3cf8b;font-size:.92em;direction:ltr;unicode-bidi:plaintext}
+.bubble.markdown-body pre{max-width:100%;overflow-x:auto;padding:11px;border:1px solid rgba(218,180,116,.2);border-radius:9px;background:rgba(0,0,0,.3);direction:ltr;text-align:left}
+.bubble.markdown-body pre code{padding:0;background:transparent;color:#f1dfc4}
+.bubble.markdown-body hr{border:0;border-top:1px solid rgba(218,180,116,.25);margin:12px 0}
+.bubble.markdown-body a{color:#e8c78b;text-decoration:underline;text-underline-offset:3px}
+.bubble.markdown-body table{width:100%;border-collapse:collapse;margin:9px 0;font-size:.92em}
+.bubble.markdown-body th,.bubble.markdown-body td{padding:7px;border:1px solid rgba(218,180,116,.2);text-align:right}
+.bubble.markdown-body th{color:#f0d29a;background:rgba(0,0,0,.16)}
+
 </style>
 </head>
 
@@ -418,6 +443,8 @@ body{
     </section>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" id="adelMarkdownRenderer"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="assets/config.js"></script>
 
@@ -463,7 +490,14 @@ body{
 
       const bubble = document.createElement("div");
       bubble.className = "bubble " + role;
-      bubble.textContent = message;
+      if (role === "assistant" && window.marked && window.DOMPurify) {
+        bubble.classList.add("markdown-body");
+        bubble.innerHTML = DOMPurify.sanitize(
+          marked.parse(message, { gfm: true, breaks: true })
+        );
+      } else {
+        bubble.textContent = message;
+      }
 
       const meta = document.createElement("div");
       meta.className = "message-meta";
