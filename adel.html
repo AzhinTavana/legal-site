@@ -482,6 +482,44 @@ body{
   outline:2px solid rgba(227,189,123,.85);outline-offset:3px;
 }
 
+
+/* Verified legal sources attached to Adel answers */
+.legal-sources-card{
+  width:min(100%,680px);
+  margin:10px 0 2px;
+  padding:13px 15px;
+  border:1px solid rgba(207,158,91,.30);
+  border-radius:13px;
+  background:linear-gradient(145deg,rgba(74,34,29,.34),rgba(35,10,16,.48));
+  color:#ead9c5;
+}
+.legal-sources-heading{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:0 0 10px;
+  color:#e7c78c;
+  font-size:12px;
+  font-weight:700;
+}
+.legal-sources-heading svg{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.legal-source-item{
+  padding:9px 10px;
+  border:1px solid rgba(207,158,91,.16);
+  border-radius:9px;
+  background:rgba(0,0,0,.13);
+}
+.legal-source-item + .legal-source-item{margin-top:7px}
+.legal-source-title{color:#f0dfc8;font-size:11px;font-weight:700;line-height:1.8}
+.legal-source-meta{margin-top:2px;color:#bba998;font-size:10px;line-height:1.8}
+.legal-source-link{display:inline-block;margin-top:5px;color:#d9b879;font-size:10px;text-decoration:none}
+.legal-source-link:hover{color:#f1d59d;text-decoration:underline}
+.legal-sources-note{margin:9px 1px 0;color:#a99483;font-size:9px;line-height:1.8}
+@media(max-width:800px){
+  .legal-sources-card{padding:11px 12px;margin-top:8px}
+  .legal-sources-heading{font-size:11px}
+}
+
 </style>
 </head>
 
@@ -657,7 +695,7 @@ body{
       statusBox.classList.toggle("error", isError);
     }
 
-    function addMessage(message, role) {
+    function addMessage(message, role, sources = []) {
       document.getElementById("welcomeBox")?.remove();
 
       const wrap = document.createElement("div");
@@ -704,6 +742,81 @@ body{
       }
 
       wrap.append(bubble, meta);
+
+      // نمایش منابع حقوقی برگشتی از سرور؛ متن‌ها با textContent درج می‌شوند.
+      if (role === "assistant" && Array.isArray(sources) && sources.length) {
+        const validSources = sources.filter((source) =>
+          source && (
+            source.law_title ||
+            source.article_number ||
+            source.article_title ||
+            source.source_name ||
+            source.source_url
+          )
+        );
+
+        if (validSources.length) {
+          const sourcesCard = document.createElement("section");
+          sourcesCard.className = "legal-sources-card";
+          sourcesCard.setAttribute("aria-label", "منابع حقوقی پاسخ");
+
+          const heading = document.createElement("h3");
+          heading.className = "legal-sources-heading";
+          heading.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.8-.8 5.5-.2 8 1.5v13c-2.5-1.7-5.2-2.3-8-1.5z"/><path d="M20 5.5c-2.8-.8-5.5-.2-8 1.5v13c2.5-1.7 5.2-2.3 8-1.5z"/></svg><span>منابع حقوقی این پاسخ</span>';
+          sourcesCard.appendChild(heading);
+
+          validSources.forEach((source) => {
+            const item = document.createElement("div");
+            item.className = "legal-source-item";
+
+            const title = document.createElement("div");
+            title.className = "legal-source-title";
+            const lawTitle = source.law_title || "منبع حقوقی";
+            const article = source.article_number
+              ? " · ماده " + source.article_number
+              : "";
+            title.textContent = lawTitle + article;
+            item.appendChild(title);
+
+            if (source.article_title || source.source_name) {
+              const metaLine = document.createElement("div");
+              metaLine.className = "legal-source-meta";
+              metaLine.textContent = [
+                source.article_title,
+                source.source_name
+              ].filter(Boolean).join(" · ");
+              item.appendChild(metaLine);
+            }
+
+            if (typeof source.source_url === "string" && source.source_url.trim()) {
+              try {
+                const parsedUrl = new URL(source.source_url);
+                if (parsedUrl.protocol === "https:" || parsedUrl.protocol === "http:") {
+                  const link = document.createElement("a");
+                  link.className = "legal-source-link";
+                  link.href = parsedUrl.href;
+                  link.target = "_blank";
+                  link.rel = "noopener noreferrer";
+                  link.textContent = "مشاهده منبع اصلی ↗";
+                  item.appendChild(link);
+                }
+              } catch {
+                // نشانی نامعتبر نمایش داده نمی‌شود.
+              }
+            }
+
+            sourcesCard.appendChild(item);
+          });
+
+          const note = document.createElement("p");
+          note.className = "legal-sources-note";
+          note.textContent = "منابع برای بررسی و مطالعه بیشتر ارائه شده‌اند؛ اعتبار و به‌روز بودن مقررات باید با متن رسمی تطبیق داده شود.";
+          sourcesCard.appendChild(note);
+
+          wrap.appendChild(sourcesCard);
+        }
+      }
+
       messagesBox.appendChild(wrap);
       messagesBox.scrollTop = messagesBox.scrollHeight;
     }
@@ -929,7 +1042,7 @@ body{
         }
 
         hideThinking();
-        addMessage(answer, "assistant");
+        addMessage(answer, "assistant", data?.sources);
         setStatus("");
 
         await loadHistory();
