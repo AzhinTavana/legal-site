@@ -21,7 +21,25 @@ body{background:radial-gradient(ellipse at 12% 80%,rgba(166,112,83,.22),transpar
 .adel-layout{flex:1;min-height:0;width:min(1500px,100%);margin:0 auto;padding:22px 28px;display:grid;grid-template-columns:minmax(230px,.72fr) minmax(0,1.5fr);gap:22px;overflow:hidden}
 .adel-sidebar,.adel-chat{min-width:0;min-height:0;border:1px solid rgba(218,180,116,.22);border-radius:22px;background:linear-gradient(145deg,rgba(74,24,25,.72),rgba(28,9,14,.94));box-shadow:0 18px 60px rgba(0,0,0,.28)}
 .adel-sidebar{padding:22px 18px;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 50% 28%,rgba(190,133,73,.18),transparent 44%),linear-gradient(160deg,rgba(63,20,22,.86),rgba(25,7,12,.98))}
-.adel-sidebar:before{content:"⚖";display:block;text-align:center;margin:34px auto 22px;color:rgba(218,180,116,.65);font-family:serif;font-size:clamp(100px,13vw,190px);line-height:1;text-shadow:0 8px 35px rgba(201,169,110,.16)}
+.adel-sidebar:before{content:none}
+.legal-ai-intro{display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 8px 20px;gap:9px}
+.legal-ai-mark{width:82px;height:82px;display:grid;place-items:center;position:relative;border-radius:26px;border:1px solid rgba(226,190,126,.48);background:radial-gradient(circle at 35% 25%,rgba(226,190,126,.22),transparent 58%),linear-gradient(145deg,rgba(117,57,43,.62),rgba(38,11,19,.9));box-shadow:0 10px 32px rgba(0,0,0,.2),0 0 28px rgba(211,169,99,.09);animation:emblemFloat 5s ease-in-out infinite}
+.legal-ai-mark:after{content:"";position:absolute;inset:-6px;border:1px solid rgba(218,180,116,.13);border-radius:31px;animation:emblemPulse 4s ease-in-out infinite}
+.legal-ai-mark svg{width:48px;height:48px;stroke:#e2c184;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.legal-ai-intro strong{font-size:14px;color:#f0d7aa;font-weight:700}
+.legal-ai-intro span{font-size:10px;color:#b9a58e;line-height:1.9;max-width:210px}
+.new-chat{width:100%;min-height:43px;padding:9px 12px;border:1px solid rgba(218,180,116,.48);border-radius:11px;background:linear-gradient(110deg,rgba(201,169,110,.14),rgba(201,169,110,.06));color:#e8ca91;font:inherit;font-size:12px;cursor:pointer;transition:background .25s,border-color .25s,transform .25s,box-shadow .25s;position:relative;overflow:hidden}
+.new-chat:hover{background:rgba(201,169,110,.2);border-color:rgba(232,202,145,.8);transform:translateY(-2px);box-shadow:0 7px 20px rgba(0,0,0,.18)}
+.new-chat:active{transform:translateY(0)}
+@keyframes emblemFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes emblemPulse{0%,100%{opacity:.35;transform:scale(.98)}50%{opacity:.8;transform:scale(1.035)}}
+@keyframes messageIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.bubble{animation:messageIn .28s ease both}
+.chat-header .adel-avatar{transition:box-shadow .3s}
+.chat-header .adel-avatar:hover{box-shadow:0 0 0 6px rgba(201,169,110,.12),0 0 24px rgba(201,169,110,.25)}
+.send-btn{transition:transform .2s,filter .2s,box-shadow .2s}
+.send-btn:hover{transform:translateY(-2px);filter:brightness(1.07);box-shadow:0 7px 18px rgba(201,169,110,.18)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .new-chat{width:100%;padding:13px;border:1px solid rgba(218,180,116,.58);border-radius:12px;background:rgba(201,169,110,.10);color:#e8ca91;font:inherit;cursor:pointer}
 .new-chat:hover{background:rgba(201,169,110,.2)}
 .history-title{margin:22px 8px 10px;color:#b9a58e;font-size:12px}
@@ -71,8 +89,22 @@ body{background:radial-gradient(ellipse at 12% 80%,rgba(166,112,83,.22),transpar
     <main class="adel-layout">
 
       <aside class="adel-sidebar">
+        <div class="legal-ai-intro">
+          <div class="legal-ai-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M24 5 39 11v11c0 10-6.5 16.5-15 21C15.5 38.5 9 32 9 22V11L24 5Z"/>
+              <path d="M18 19.5c0-3.1 2.4-5.5 5.5-5.5 2.4 0 4.5 1.5 5.2 3.7 2.6.1 4.6 2.2 4.6 4.8 0 2.3-1.6 4.2-3.8 4.7-.5 2.5-2.7 4.3-5.3 4.3-2.1 0-3.9-1.2-4.8-3"/>
+              <path d="M24 14v18M18 21h6m0 5h7"/>
+              <circle cx="18" cy="21" r="1.5"/><circle cx="31" cy="26" r="1.5"/>
+              <path d="m34.5 10 1.2 2.5 2.8 1.1-2.8 1.1-1.2 2.6-1.1-2.6-2.6-1.1 2.6-1.1 1.1-2.5Z"/>
+            </svg>
+          </div>
+          <strong>عادل، دستیار حقوقی هوشمند</strong>
+          <span>پاسخ‌گویی هوشمند به پرسش‌های عمومی حقوقی</span>
+        </div>
+
         <button class="new-chat" id="newChatBtn">
-          + گفت‌وگوی جدید
+          <span aria-hidden="true">＋</span> گفت‌وگوی جدید
         </button>
 
         <p class="history-title">گفت‌وگوهای اخیر</p>
