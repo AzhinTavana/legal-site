@@ -355,15 +355,15 @@ body{
 .bubble.markdown-body th{color:#f0d29a;background:rgba(0,0,0,.16)}
 
 
-/* Mobile navigation */
-.adel-topbar{position:relative}
-.mobile-menu-btn{display:none;border:1px solid rgba(218,180,116,.4);border-radius:9px;background:rgba(201,169,110,.1);color:#e8ca91;padding:7px 10px;font:inherit;font-size:11px;cursor:pointer}
-.mobile-menu{display:none}
+/* Mobile navigation: shown only on small screens */
+.mobile-menu-btn,.mobile-menu{display:none}
 @media(max-width:800px){
-  .adel-topbar>a{font-size:10px}
-  .mobile-menu-btn{display:block}
-  .mobile-menu.open{position:absolute;z-index:30;top:calc(100% + 6px);left:10px;display:grid;grid-template-columns:1fr;gap:4px;width:min(230px,calc(100vw - 20px));padding:8px;border:1px solid rgba(218,180,116,.35);border-radius:13px;background:linear-gradient(155deg,#4b1b20,#1b080e);box-shadow:0 14px 35px rgba(0,0,0,.4)}
-  .mobile-menu a,.mobile-menu button{display:block;width:100%;padding:10px 11px;border:0;border-radius:8px;background:transparent;color:#ead6b8;text-align:right;text-decoration:none;font:inherit;font-size:11px;cursor:pointer}
+  .adel-topbar{display:none!important}
+  .adel-layout{height:100dvh!important;height:100vh!important;padding:0!important;margin:0!important;width:100%!important;display:block!important}
+  .adel-chat{height:100%!important;height:100dvh!important;border:0!important;border-radius:0!important;position:relative!important}
+  .mobile-menu-btn{display:grid;place-items:center;position:absolute;z-index:32;top:12px;right:12px;width:39px;height:39px;border:1px solid rgba(218,180,116,.48);border-radius:12px;background:rgba(38,12,18,.88);color:#e8ca91;font-size:19px;cursor:pointer;backdrop-filter:blur(10px)}
+  .mobile-menu.open{position:absolute;z-index:31;top:58px;right:12px;display:grid;grid-template-columns:1fr;gap:4px;width:min(235px,calc(100vw - 24px));padding:8px;border:1px solid rgba(218,180,116,.35);border-radius:13px;background:linear-gradient(155deg,#4b1b20,#1b080e);box-shadow:0 14px 35px rgba(0,0,0,.4)}
+  .mobile-menu a,.mobile-menu button{display:block;width:100%;padding:11px 12px;border:0;border-radius:8px;background:transparent;color:#ead6b8;text-align:right;text-decoration:none;font:inherit;font-size:12px;cursor:pointer}
   .mobile-menu a:active,.mobile-menu button:active,.mobile-menu a:hover,.mobile-menu button:hover{background:rgba(218,180,116,.12);color:#f3d49a}
 }
 
@@ -379,14 +379,6 @@ body{
         <span class="adel-brand-copy"><strong>عادل</strong><small>دستیار هوشمند حقوقی</small></span>
       </div>
       <a href="index.html">بازگشت به صفحه اصلی ←</a>
-      <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu">☰ منو</button>
-      <nav class="mobile-menu" id="mobileMenu" aria-label="منوی چت عادل">
-        <button type="button" id="mobileNewChatBtn">＋ گفت‌وگوی جدید</button>
-        <a href="dashboard.html">▦ پنل من</a>
-        <a href="index.html#glossary">▤ دیکشنری حقوقی</a>
-        <a href="index.html#profile">♧ ارتباط با وکیل</a>
-        <button type="button" id="mobileHistoryBtn">◷ تاریخچه گفتگو</button>
-      </nav>
     </header>
 
     <main class="adel-layout">
@@ -411,6 +403,14 @@ body{
       </aside>
 
       <section class="adel-chat">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="باز کردن منو">☰</button>
+        <nav class="mobile-menu" id="mobileMenu" aria-label="منوی چت عادل">
+          <button type="button" id="mobileNewChatBtn">＋ گفت‌وگوی جدید</button>
+          <a href="dashboard.html">▦ پنل من</a>
+          <a href="index.html#glossary">▤ دیکشنری حقوقی</a>
+          <a href="index.html#profile">♧ ارتباط با وکیل</a>
+          <button type="button" id="mobileHistoryBtn">◷ تاریخچه گفتگو</button>
+        </nav>
 
         <div class="messages" id="adelMessages">
           <div class="welcome" id="welcomeBox">
