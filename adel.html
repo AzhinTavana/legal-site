@@ -367,6 +367,64 @@ body{
   .mobile-menu a:active,.mobile-menu button:active,.mobile-menu a:hover,.mobile-menu button:hover{background:rgba(218,180,116,.12);color:#f3d49a}
 }
 
+
+/* Mobile-only correction: keep controls inside the menu and composer always visible */
+@media(max-width:800px){
+  .adel-topbar{display:none!important}
+  .adel-layout{
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:hidden!important;
+  }
+  .adel-sidebar{display:none!important}
+  .adel-chat{
+    display:flex!important;
+    flex-direction:column!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    flex:1 1 auto!important;
+    margin:0!important;
+    border:0!important;
+    border-radius:0!important;
+    overflow:hidden!important;
+  }
+  .messages{
+    display:flex!important;
+    flex:1 1 0!important;
+    height:0!important;
+    min-height:0!important;
+    overflow-y:auto!important;
+    padding:54px 12px 10px!important;
+  }
+  .chat-status{flex:0 0 auto!important}
+  .chat-input-area{
+    display:block!important;
+    position:relative!important;
+    z-index:3!important;
+    flex:0 0 auto!important;
+    width:100%!important;
+    visibility:visible!important;
+    opacity:1!important;
+    padding:8px 10px max(8px, env(safe-area-inset-bottom))!important;
+  }
+  .chat-form{display:flex!important;width:100%!important;min-height:48px!important}
+  .chat-form textarea{
+    display:block!important;
+    visibility:visible!important;
+    opacity:1!important;
+    min-height:34px!important;
+    max-height:90px!important;
+    flex:1 1 auto!important;
+  }
+  .send-btn{display:grid!important;visibility:visible!important;opacity:1!important}
+  .mobile-menu-btn{display:grid!important}
+}
+
 </style>
 </head>
 
