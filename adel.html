@@ -18,14 +18,14 @@ body{background:radial-gradient(ellipse at 12% 80%,rgba(166,112,83,.22),transpar
 .adel-brand{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:800;color:#e7c78c}
 .adel-brand-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid #d5ad6c;background:linear-gradient(145deg,#e4c78e,#9b713b);color:#29100e;font-size:22px}
 .adel-topbar a{color:#d7c6b5;text-decoration:none;font-size:13px}
-.adel-layout{flex:1;min-height:0;width:min(1500px,100%);margin:0 auto;padding:22px 28px;display:grid;grid-template-columns:minmax(230px,.72fr) minmax(0,1.5fr);gap:22px;overflow:hidden}
+.adel-layout{flex:1;min-height:0;width:min(1500px,100%);margin:0 auto;padding:22px 28px;display:grid;grid-template-columns:minmax(205px,258px) minmax(0,1fr);gap:18px;overflow:hidden}
 .adel-sidebar,.adel-chat{min-width:0;min-height:0;border:1px solid rgba(218,180,116,.22);border-radius:22px;background:linear-gradient(145deg,rgba(74,24,25,.72),rgba(28,9,14,.94));box-shadow:0 18px 60px rgba(0,0,0,.28)}
-.adel-sidebar{padding:22px 18px;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 50% 28%,rgba(190,133,73,.18),transparent 44%),linear-gradient(160deg,rgba(63,20,22,.86),rgba(25,7,12,.98))}
+.adel-sidebar{padding:16px 14px;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 50% 28%,rgba(190,133,73,.18),transparent 44%),linear-gradient(160deg,rgba(63,20,22,.86),rgba(25,7,12,.98))}
 .adel-sidebar:before{content:none}
-.legal-ai-intro{display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 8px 20px;gap:9px}
-.legal-ai-mark{width:82px;height:82px;display:grid;place-items:center;position:relative;border-radius:26px;border:1px solid rgba(226,190,126,.48);background:radial-gradient(circle at 35% 25%,rgba(226,190,126,.22),transparent 58%),linear-gradient(145deg,rgba(117,57,43,.62),rgba(38,11,19,.9));box-shadow:0 10px 32px rgba(0,0,0,.2),0 0 28px rgba(211,169,99,.09);animation:emblemFloat 5s ease-in-out infinite}
+.legal-ai-intro{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 6px 13px;gap:7px}
+.legal-ai-mark{width:62px;height:62px;display:grid;place-items:center;position:relative;border-radius:26px;border:1px solid rgba(226,190,126,.48);background:radial-gradient(circle at 35% 25%,rgba(226,190,126,.22),transparent 58%),linear-gradient(145deg,rgba(117,57,43,.62),rgba(38,11,19,.9));box-shadow:0 10px 32px rgba(0,0,0,.2),0 0 28px rgba(211,169,99,.09);animation:emblemFloat 5s ease-in-out infinite}
 .legal-ai-mark:after{content:"";position:absolute;inset:-6px;border:1px solid rgba(218,180,116,.13);border-radius:31px;animation:emblemPulse 4s ease-in-out infinite}
-.legal-ai-mark svg{width:48px;height:48px;stroke:#e2c184;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.legal-ai-mark svg{width:38px;height:38px;stroke:#e2c184;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
 .legal-ai-intro strong{font-size:14px;color:#f0d7aa;font-weight:700}
 .legal-ai-intro span{font-size:10px;color:#b9a58e;line-height:1.9;max-width:210px}
 .new-chat{width:100%;min-height:43px;padding:9px 12px;border:1px solid rgba(218,180,116,.48);border-radius:11px;background:linear-gradient(110deg,rgba(201,169,110,.14),rgba(201,169,110,.06));color:#e8ca91;font:inherit;font-size:12px;cursor:pointer;transition:background .25s,border-color .25s,transform .25s,box-shadow .25s;position:relative;overflow:hidden}
@@ -42,7 +42,18 @@ body{background:radial-gradient(ellipse at 12% 80%,rgba(166,112,83,.22),transpar
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .new-chat{width:100%;padding:13px;border:1px solid rgba(218,180,116,.58);border-radius:12px;background:rgba(201,169,110,.10);color:#e8ca91;font:inherit;cursor:pointer}
 .new-chat:hover{background:rgba(201,169,110,.2)}
-.history-title{margin:22px 8px 10px;color:#b9a58e;font-size:12px}
+.history-title{margin:15px 8px 8px;color:#b9a58e;font-size:12px}
+.history-folder{margin-top:13px;border:1px solid rgba(218,180,116,.16);border-radius:12px;background:rgba(0,0,0,.12);overflow:hidden}
+.history-folder-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border:0;background:transparent;color:#e5c88f;font:inherit;font-size:12px;text-align:right;cursor:pointer;transition:background .2s}
+.history-folder-toggle:hover{background:rgba(201,169,110,.09)}
+.history-folder-toggle .folder-label{display:flex;align-items:center;gap:9px}
+.folder-chevron{transition:transform .22s;color:#b99a66}
+.history-folder-toggle[aria-expanded=true] .folder-chevron{transform:rotate(180deg)}
+.history-folder-content{padding:2px 7px 8px;border-top:1px solid rgba(218,180,116,.12)}
+.history-folder-content[hidden]{display:none}
+.dictionary-link{display:flex;align-items:center;gap:10px;margin-top:10px;padding:11px 12px;border:1px solid rgba(218,180,116,.24);border-radius:11px;background:linear-gradient(110deg,rgba(201,169,110,.10),rgba(201,169,110,.025));color:#e4c58c;text-decoration:none;font-size:12px;transition:transform .2s,border-color .2s,background .2s}
+.dictionary-link:hover{transform:translateY(-2px);border-color:rgba(218,180,116,.65);background:rgba(201,169,110,.13)}
+.dictionary-link svg{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .history-list{display:flex;flex-direction:column;gap:7px;overflow-y:auto;min-height:0}
 .history-item{width:100%;padding:11px 12px;text-align:right;border:0;border-radius:10px;background:transparent;color:#e0d1c5;font:inherit;font-size:12px;cursor:pointer}
 .history-item:hover,.history-item.active{background:rgba(255,255,255,.07);color:#e8ca91}
@@ -107,10 +118,30 @@ body{background:radial-gradient(ellipse at 12% 80%,rgba(166,112,83,.22),transpar
           <span aria-hidden="true">＋</span> گفت‌وگوی جدید
         </button>
 
-        <p class="history-title">گفت‌وگوهای اخیر</p>
+        <a class="dictionary-link" href="index.html#glossary" title="رفتن به دیکشنری حقوقی">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/>
+            <path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8M8 10h6"/>
+            <path d="M8 3v12"/>
+          </svg>
+          <span>دیکشنری اصطلاحات حقوقی</span>
+        </a>
 
-        <div class="history-list" id="historyList">
-          <p class="sidebar-note">در حال دریافت تاریخچه...</p>
+        <div class="history-folder">
+          <button class="history-folder-toggle" id="historyFolderToggle" type="button" aria-expanded="false" aria-controls="historyFolderContent">
+            <span class="folder-label">
+              <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H10l2 2h7.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/>
+              </svg>
+              گفت‌وگوهای قبلی
+            </span>
+            <span class="folder-chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="history-folder-content" id="historyFolderContent" hidden>
+            <div class="history-list" id="historyList">
+              <p class="sidebar-note">در حال دریافت تاریخچه...</p>
+            </div>
+          </div>
         </div>
 
         <p class="sidebar-note">
@@ -184,6 +215,15 @@ body{background:radial-gradient(ellipse at 12% 80%,rgba(166,112,83,.22),transpar
 
     let currentConversationId = null;
     let currentUser = null;
+
+    const historyFolderToggle = document.getElementById("historyFolderToggle");
+    const historyFolderContent = document.getElementById("historyFolderContent");
+
+    historyFolderToggle.addEventListener("click", () => {
+      const isExpanded = historyFolderToggle.getAttribute("aria-expanded") === "true";
+      historyFolderToggle.setAttribute("aria-expanded", String(!isExpanded));
+      historyFolderContent.hidden = isExpanded;
+    });
 
     function setStatus(message, isError = false) {
       statusBox.textContent = message;
