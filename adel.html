@@ -16,7 +16,7 @@ body{background:radial-gradient(ellipse at 12% 80%,rgba(166,112,83,.22),transpar
 .adel-app{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 .adel-topbar{flex:0 0 42px;height:42px;padding:0 3%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(218,180,116,.22);background:rgba(20,5,10,.92)}
 .adel-brand{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:800;color:#e7c78c}.adel-brand-copy{display:flex;flex-direction:column;gap:1px}.adel-brand-copy strong{font-size:14px;color:#f0d7aa}.adel-brand-copy small{font-size:9px;color:#b9a58e;font-weight:400}
-.adel-brand-mark{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;border:1px solid #d5ad6c;background:linear-gradient(145deg,#e4c78e,#9b713b);color:#29100e;font-size:18px}
+.adel-brand-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:1px solid #d5ad6c;background:radial-gradient(circle,#6b321e,#260b12);color:#e6bd77;box-shadow:0 0 18px rgba(218,180,116,.16)}.adel-brand-mark svg{width:25px;height:25px}
 .adel-topbar a{color:#d7c6b5;text-decoration:none;font-size:13px}
 .adel-layout{flex:1;min-height:0;width:min(1500px,100%);margin:0 auto;padding:14px 28px;display:grid;grid-template-columns:minmax(170px,190px) minmax(0,1fr);gap:18px;overflow:hidden}
 .adel-sidebar,.adel-chat{min-width:0;min-height:0;border:1px solid rgba(218,180,116,.22);border-radius:22px;background:linear-gradient(145deg,rgba(74,24,25,.72),rgba(28,9,14,.94));box-shadow:0 18px 60px rgba(0,0,0,.28)}
@@ -151,6 +151,40 @@ body{
 }
 .chat-input-area{background:rgba(20,3,9,.40)!important;backdrop-filter:blur(12px)}
 
+
+/* Signature Adel layout inspired by the approved reference */
+.adel-layout{grid-template-columns:minmax(230px,255px) minmax(0,1fr);gap:22px;padding:18px 34px}
+.adel-sidebar{padding:42px 20px 20px;gap:12px;background:linear-gradient(160deg,rgba(49,9,17,.80),rgba(22,4,10,.88));border-color:rgba(207,158,91,.38)}
+.adel-sidebar .side-action{height:48px;min-height:48px;width:100%;display:flex;align-items:center;gap:12px;padding:0 15px;border:1px solid rgba(207,158,91,.45);border-radius:15px;background:linear-gradient(110deg,rgba(110,43,35,.30),rgba(40,8,16,.50));color:#e9c98e;text-decoration:none;font:inherit;font-size:13px;cursor:pointer;transition:all .22s}
+.adel-sidebar .side-action:hover{border-color:#d8b274;background:rgba(164,103,63,.20);transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.adel-sidebar .side-icon{width:22px;height:22px;display:inline-grid;place-items:center;flex:none;color:#e3bd7b;font-size:20px}
+.adel-sidebar .history-folder{margin:0;border:0;background:transparent;overflow:visible}
+.adel-sidebar .history-folder-toggle{justify-content:space-between}
+.adel-sidebar .history-folder-toggle .folder-label{display:flex;align-items:center;gap:12px}
+.adel-sidebar .folder-chevron{font-size:17px}
+.adel-chat{border-color:rgba(207,158,91,.42);background:linear-gradient(145deg,rgba(49,7,17,.64),rgba(31,4,12,.76));box-shadow:0 20px 60px rgba(0,0,0,.24)}
+.messages{justify-content:center;padding:24px clamp(22px,5vw,70px);background:radial-gradient(ellipse at 50% 34%,rgba(131,48,38,.14),transparent 54%)}
+.welcome{max-width:760px;padding:12px 20px}
+.welcome-symbol{width:150px;height:150px;margin:0 auto 18px;border:1px solid rgba(215,166,91,.45);border-radius:50%;background:radial-gradient(circle,rgba(155,91,47,.17),rgba(43,7,16,.16) 65%);box-shadow:0 0 0 10px rgba(194,145,78,.035),0 0 45px rgba(204,151,73,.10);color:#e9bc72;animation:emblemFloat 6s ease-in-out infinite}
+.welcome-symbol svg{width:120px;height:120px;filter:drop-shadow(0 0 8px rgba(236,177,91,.45))}
+.welcome h2{font-size:27px;margin:0 0 12px;color:#e8c17f}
+.welcome p{font-size:15px;line-height:2;color:#d2bca7;max-width:690px}
+.chat-input-area{padding:12px 22px 10px;background:rgba(18,3,8,.35)}
+.chat-form{border-radius:20px;padding:8px 12px;background:rgba(17,3,8,.44)}
+.chat-form textarea{min-height:40px;max-height:90px;font-size:14px;padding:10px 12px}
+.send-btn{width:52px;min-width:52px;height:52px;flex:0 0 52px;border-radius:50%;border:1px solid rgba(235,192,120,.55);background:radial-gradient(circle at 30% 25%,#e6c27f,#8c5a35);color:#2c1110}
+.send-btn svg{width:26px;height:26px}
+.history-modal[hidden]{display:none}
+.history-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px}
+.history-backdrop{position:absolute;inset:0;background:rgba(10,2,6,.72);backdrop-filter:blur(7px)}
+.history-dialog{position:relative;width:min(460px,94vw);max-height:min(70vh,620px);display:flex;flex-direction:column;gap:12px;padding:20px;border:1px solid rgba(218,180,116,.45);border-radius:20px;background:linear-gradient(145deg,#3b111b,#1d070e);box-shadow:0 25px 80px rgba(0,0,0,.5);animation:messageIn .2s ease}
+.history-dialog-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(218,180,116,.2);padding-bottom:12px}
+.history-dialog-head h2{font-size:17px;color:#e8c78b;margin:0}
+.history-dialog-head button{width:32px;height:32px;border:1px solid rgba(218,180,116,.3);border-radius:50%;background:transparent;color:#e8c78b;font-size:22px;cursor:pointer}
+.history-dialog .history-list{overflow:auto;min-height:70px}
+.history-dialog .history-item{padding:12px;border:1px solid rgba(218,180,116,.12);font-size:12px}
+@media(max-width:800px){.adel-layout{display:flex;flex-direction:column;padding:8px}.adel-sidebar{display:flex;flex-direction:row;flex-wrap:wrap;flex:0 0 auto;padding:7px;gap:5px;border-radius:13px}.adel-sidebar .side-action{width:auto;flex:1 1 44%;height:34px;min-height:34px;padding:0 8px;font-size:10px;gap:5px}.adel-sidebar .side-icon{font-size:15px;width:17px}.adel-chat{flex:1;min-height:0}.welcome-symbol{width:100px;height:100px}.welcome-symbol svg{width:80px;height:80px}.welcome h2{font-size:20px}.welcome p{font-size:12px}.chat-form textarea{font-size:12px}.send-btn{width:42px;height:42px;min-width:42px;flex-basis:42px}}
+
 </style>
 </head>
 
@@ -159,7 +193,13 @@ body{
 
     <header class="adel-topbar">
       <div class="adel-brand">
-        <span class="adel-brand-mark">ع</span>
+        <span class="adel-brand-mark"><svg viewBox="0 0 100 100" aria-hidden="true">
+  <circle cx="50" cy="50" r="43" fill="none" stroke="currentColor" stroke-opacity=".48" stroke-width="1.2"/>
+  <path d="M47 24c-9-9-23-1-21 10-10 5-10 19 0 23-3 11 8 20 18 14 3-2 4-6 4-10V27c0-2 0-3-1-3Z" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M53 24c9-9 23-1 21 10 10 5 10 19 0 23 3 11-8 20-18 14-3-2-4-6-4-10V27c0-2 0-3 1-3Z" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M50 24v54M61 35h20M71 35l-10 20h20L71 35Zm-1 20c2 7 8 8 11 0M18 35h20M28 35 18 55h20L28 35Zm-10 20c2 7 8 8 11 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28 58h20m24 0h-20" stroke="currentColor" stroke-width="2"/>
+</svg></span>
         <span class="adel-brand-copy"><strong>عادل</strong><small>دستیار هوشمند حقوقی</small></span>
       </div>
       <a href="index.html">بازگشت به صفحه اصلی ←</a>
@@ -168,34 +208,19 @@ body{
     <main class="adel-layout">
 
       <aside class="adel-sidebar">
-        <button class="new-chat" id="newChatBtn">
-          <span aria-hidden="true">＋</span> گفت‌وگوی جدید
-        </button>
+        <button class="side-action new-chat" id="newChatBtn" type="button"><span class="side-icon">＋</span>گفت‌وگوی جدید</button>
+        <a class="side-action" href="dashboard.html"><span class="side-icon">▦</span>پنل من</a>
 
-        <a class="dictionary-link" href="index.html#glossary" title="رفتن به دیکشنری حقوقی">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/>
-            <path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8M8 10h6"/>
-            <path d="M8 3v12"/>
-          </svg>
-          <span>دیکشنری اصطلاحات حقوقی</span>
+        <a class="side-action dictionary-link" href="index.html#glossary" title="رفتن به دیکشنری حقوقی"><span class="side-icon">▤</span>
+دیکشنری حقوقی
         </a>
 
+        <a class="side-action" href="index.html#profile"><span class="side-icon">♧</span>ارتباط با وکیل</a>
         <div class="history-folder">
-          <button class="history-folder-toggle" id="historyFolderToggle" type="button" aria-expanded="false" aria-controls="historyFolderContent">
-            <span class="folder-label">
-              <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H10l2 2h7.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/>
-              </svg>
-              گفت‌وگوهای قبلی
-            </span>
-            <span class="folder-chevron" aria-hidden="true">⌄</span>
+          <button class="side-action history-folder-toggle" id="historyFolderToggle" type="button" aria-expanded="false" aria-controls="historyModal">
+            <span class="folder-label"><span class="side-icon">◷</span>تاریخچه گفتگو</span>
+          <span class="folder-chevron" aria-hidden="true">↗</span>
           </button>
-          <div class="history-folder-content" id="historyFolderContent" hidden>
-            <div class="history-list" id="historyList">
-              <p class="sidebar-note">در حال دریافت تاریخچه...</p>
-            </div>
-          </div>
         </div>
 
       </aside>
@@ -204,14 +229,13 @@ body{
 
         <div class="messages" id="adelMessages">
           <div class="welcome" id="welcomeBox">
-            <div class="welcome-symbol" aria-hidden="true">
-              <svg viewBox="0 0 48 48">
-                <path d="M24 4 39 10v12c0 10-6.5 17-15 22C15.5 39 9 32 9 22V10L24 4Z"/>
-                <path d="M18 20c0-3 2.4-5.3 5.3-5.3 2.5 0 4.5 1.5 5.2 3.7 2.5.2 4.4 2.2 4.4 4.7 0 2.2-1.5 4-3.6 4.6-.6 2.4-2.7 4.1-5.2 4.1-2 0-3.8-1.1-4.7-2.9"/>
-                <path d="M24 14.8v17M18 21h6m0 5h7"/>
-                <circle cx="18" cy="21" r="1.3"/><circle cx="31" cy="26" r="1.3"/>
-              </svg>
-            </div>
+            <div class="welcome-symbol" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true">
+  <circle cx="50" cy="50" r="43" fill="none" stroke="currentColor" stroke-opacity=".48" stroke-width="1.2"/>
+  <path d="M47 24c-9-9-23-1-21 10-10 5-10 19 0 23-3 11 8 20 18 14 3-2 4-6 4-10V27c0-2 0-3-1-3Z" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M53 24c9-9 23-1 21 10 10 5 10 19 0 23 3 11-8 20-18 14-3-2-4-6-4-10V27c0-2 0-3 1-3Z" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M50 24v54M61 35h20M71 35l-10 20h20L71 35Zm-1 20c2 7 8 8 11 0M18 35h20M28 35 18 55h20L28 35Zm-10 20c2 7 8 8 11 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28 58h20m24 0h-20" stroke="currentColor" stroke-width="2"/>
+</svg></div>
             <h2>سلام، من عادل هستم.</h2>
             <p>
               در زمینه مسائل عمومی حقوقی سؤالت رو مطرح کن.
@@ -249,6 +273,18 @@ body{
     </main>
   </div>
 
+ 
+  <div class="history-modal" id="historyModal" hidden>
+    <div class="history-backdrop" id="closeHistoryBackdrop"></div>
+    <section class="history-dialog" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
+      <header class="history-dialog-head">
+        <h2 id="historyModalTitle">تاریخچه گفتگوها</h2>
+        <button type="button" id="closeHistoryBtn" aria-label="بستن">×</button>
+      </header>
+      <div class="history-list" id="historyList"><p>در حال دریافت تاریخچه...</p></div>
+    </section>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="assets/config.js"></script>
 
@@ -269,12 +305,16 @@ body{
     let currentUser = null;
 
     const historyFolderToggle = document.getElementById("historyFolderToggle");
-    const historyFolderContent = document.getElementById("historyFolderContent");
-
-    historyFolderToggle.addEventListener("click", () => {
-      const isExpanded = historyFolderToggle.getAttribute("aria-expanded") === "true";
-      historyFolderToggle.setAttribute("aria-expanded", String(!isExpanded));
-      historyFolderContent.hidden = isExpanded;
+    const historyModal = document.getElementById("historyModal");
+    const closeHistory = () => { historyModal.hidden = true; };
+    historyFolderToggle.addEventListener("click", async () => {
+      historyModal.hidden = false;
+      await loadHistory();
+    });
+    document.getElementById("closeHistoryBtn").addEventListener("click", closeHistory);
+    document.getElementById("closeHistoryBackdrop").addEventListener("click", closeHistory);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeHistory();
     });
 
     function setStatus(message, isError = false) {
@@ -296,14 +336,13 @@ body{
     function showWelcome() {
       messagesBox.innerHTML = `
         <div class="welcome" id="welcomeBox">
-          <div class="welcome-symbol" aria-hidden="true">
-            <svg viewBox="0 0 48 48">
-              <path d="M24 4 39 10v12c0 10-6.5 17-15 22C15.5 39 9 32 9 22V10L24 4Z"/>
-              <path d="M18 20c0-3 2.4-5.3 5.3-5.3 2.5 0 4.5 1.5 5.2 3.7 2.5.2 4.4 2.2 4.4 4.7 0 2.2-1.5 4-3.6 4.6-.6 2.4-2.7 4.1-5.2 4.1-2 0-3.8-1.1-4.7-2.9"/>
-              <path d="M24 14.8v17M18 21h6m0 5h7"/>
-              <circle cx="18" cy="21" r="1.3"/><circle cx="31" cy="26" r="1.3"/>
-            </svg>
-          </div>
+          <div class="welcome-symbol" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true">
+  <circle cx="50" cy="50" r="43" fill="none" stroke="currentColor" stroke-opacity=".48" stroke-width="1.2"/>
+  <path d="M47 24c-9-9-23-1-21 10-10 5-10 19 0 23-3 11 8 20 18 14 3-2 4-6 4-10V27c0-2 0-3-1-3Z" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M53 24c9-9 23-1 21 10 10 5 10 19 0 23 3 11-8 20-18 14-3-2-4-6-4-10V27c0-2 0-3 1-3Z" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M50 24v54M61 35h20M71 35l-10 20h20L71 35Zm-1 20c2 7 8 8 11 0M18 35h20M28 35 18 55h20L28 35Zm-10 20c2 7 8 8 11 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28 58h20m24 0h-20" stroke="currentColor" stroke-width="2"/>
+</svg></div>
           <h2>سلام، من عادل هستم.</h2>
           <p>
             در زمینه مسائل عمومی حقوقی سؤالت رو مطرح کن.
@@ -339,6 +378,7 @@ body{
 
         button.addEventListener("click", () => {
           loadConversation(conversation.id, button);
+          closeHistory();
         });
 
         historyList.appendChild(button);
