@@ -270,6 +270,26 @@ body{
 .adel-brand-mark{overflow:hidden;flex:0 0 34px}
 .adel-brand-mark img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;padding:2px;box-sizing:border-box}
 
+
+/* Conversation messages: refined luxury styling */
+.messages{justify-content:flex-start!important;gap:14px!important;padding:20px clamp(16px,4vw,48px)!important}
+.message-wrap{display:flex;flex-direction:column;gap:4px;width:100%;animation:messageAppear .28s ease both}
+.message-wrap.mine{align-items:flex-end}
+.message-wrap.assistant{align-items:flex-start}
+.bubble{max-width:min(76%,720px)!important;width:fit-content;padding:11px 16px!important;border-radius:16px!important;line-height:1.95!important;font-size:13px!important;box-shadow:0 7px 22px rgba(0,0,0,.12)}
+.bubble.assistant{background:linear-gradient(145deg,rgba(112,67,48,.48),rgba(67,30,31,.72))!important;border:1px solid rgba(222,185,126,.25)!important;border-bottom-right-radius:5px!important;color:#f1e4d2}
+.bubble.mine{background:linear-gradient(145deg,rgba(105,27,39,.94),rgba(62,13,25,.96))!important;border:1px solid rgba(224,183,116,.34)!important;border-bottom-left-radius:5px!important;color:#fff3df}
+.message-meta{display:flex;align-items:center;gap:10px;padding:0 5px;color:rgba(222,199,168,.62);font-size:9px}
+.copy-message{border:0;background:transparent;color:#d9b879;font:inherit;font-size:9px;cursor:pointer;padding:1px 3px}
+.copy-message:hover{color:#fff0c8}
+.thinking-indicator{align-self:flex-start;display:flex;align-items:center;gap:5px;margin:2px 0 5px;padding:10px 14px;border:1px solid rgba(218,180,116,.2);border-radius:14px 14px 14px 4px;background:rgba(91,49,39,.38);color:#e4c58e;font-size:11px;animation:messageAppear .25s ease both}
+.thinking-indicator i{width:5px;height:5px;border-radius:50%;background:#e5bd76;animation:thinkingPulse 1.15s infinite ease-in-out}
+.thinking-indicator i:nth-of-type(2){animation-delay:.16s}
+.thinking-indicator i:nth-of-type(3){animation-delay:.32s}
+@keyframes thinkingPulse{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
+@keyframes messageAppear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:800px){.messages{padding:14px 12px!important}.bubble{max-width:90%!important;font-size:12px!important;padding:9px 12px!important}}
+
 </style>
 </head>
 
@@ -399,12 +419,59 @@ body{
     function addMessage(message, role) {
       document.getElementById("welcomeBox")?.remove();
 
+      const wrap = document.createElement("div");
+      wrap.className = "message-wrap " + role;
+
       const bubble = document.createElement("div");
       bubble.className = "bubble " + role;
       bubble.textContent = message;
 
-      messagesBox.appendChild(bubble);
+      const meta = document.createElement("div");
+      meta.className = "message-meta";
+
+      const time = document.createElement("time");
+      time.dateTime = new Date().toISOString();
+      time.textContent = new Intl.DateTimeFormat("fa-IR", {
+        hour: "2-digit", minute: "2-digit"
+      }).format(new Date());
+
+      meta.appendChild(time);
+
+      if (role === "assistant") {
+        const copy = document.createElement("button");
+        copy.type = "button";
+        copy.className = "copy-message";
+        copy.textContent = "کپی پاسخ";
+        copy.setAttribute("aria-label", "کپی پاسخ عادل");
+        copy.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(message);
+            copy.textContent = "کپی شد";
+            setTimeout(() => { copy.textContent = "کپی پاسخ"; }, 1400);
+          } catch {
+            copy.textContent = "کپی ممکن نیست";
+          }
+        });
+        meta.appendChild(copy);
+      }
+
+      wrap.append(bubble, meta);
+      messagesBox.appendChild(wrap);
       messagesBox.scrollTop = messagesBox.scrollHeight;
+    }
+
+    function showThinking() {
+      hideThinking();
+      const indicator = document.createElement("div");
+      indicator.className = "thinking-indicator";
+      indicator.id = "adelThinking";
+      indicator.innerHTML = '<span>در حال تحلیل موضوع حقوقی</span><i></i><i></i><i></i>';
+      messagesBox.appendChild(indicator);
+      messagesBox.scrollTop = messagesBox.scrollHeight;
+    }
+
+    function hideThinking() {
+      document.getElementById("adelThinking")?.remove();
     }
 
     function showWelcome() {
@@ -527,7 +594,8 @@ body{
       input.disabled = true;
       sendBtn.disabled = true;
 
-      setStatus("عادل در حال بررسی پرسش شماست...");
+      setStatus("");
+      showThinking();
 
       try {
         const { data, error } = await sb.functions.invoke(
@@ -556,18 +624,21 @@ body{
           throw new Error("پاسخی از سرور دریافت نشد.");
         }
 
+        hideThinking();
         addMessage(answer, "assistant");
         setStatus("");
 
         await loadHistory();
 
       } catch (error) {
+        hideThinking();
         console.error("Adel error:", error);
         setStatus(
           "دریافت پاسخ با مشکل مواجه شد. لطفاً دوباره تلاش کن.",
           true
         );
       } finally {
+        hideThinking();
         input.disabled = false;
         sendBtn.disabled = false;
         input.focus();
