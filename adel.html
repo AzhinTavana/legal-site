@@ -55,6 +55,24 @@ body{background:radial-gradient(ellipse at 12% 80%,rgba(166,112,83,.22),transpar
 .dictionary-link:hover{transform:translateY(-2px);border-color:rgba(218,180,116,.65);background:rgba(201,169,110,.13)}
 .dictionary-link svg{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .history-list{display:flex;flex-direction:column;gap:7px;overflow-y:auto;min-height:0}
+.history-list{scrollbar-width:thin;scrollbar-color:rgba(201,169,110,.58) rgba(24,7,12,.35);scrollbar-gutter:stable}
+.history-list::-webkit-scrollbar{width:7px}
+.history-list::-webkit-scrollbar-track{background:rgba(24,7,12,.42);border-radius:10px}
+.history-list::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#d7b879,#8e683e);border:2px solid rgba(24,7,12,.42);border-radius:10px}
+.history-list::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#efd49a,#b78c55)}
+.delete-confirm[hidden]{display:none}
+.delete-confirm{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:16px}
+.delete-confirm-backdrop{position:absolute;inset:0;background:rgba(8,2,5,.48);backdrop-filter:blur(3px)}
+.delete-confirm-card{position:relative;width:min(310px,calc(100vw - 32px));padding:20px 19px 16px;border:1px solid rgba(218,180,116,.48);border-radius:16px;background:linear-gradient(145deg,#451722,#210910);box-shadow:0 18px 55px rgba(0,0,0,.48);text-align:center;animation:messageIn .18s ease}
+.delete-confirm-card h3{margin:0 0 8px;color:#edcf98;font-size:14px}
+.delete-confirm-card p{margin:0;color:#e0cfc0;font-size:11px;line-height:1.9}
+.delete-confirm-actions{display:flex;justify-content:center;gap:8px;margin-top:17px}
+.delete-confirm-actions button{min-width:82px;padding:8px 13px;border-radius:9px;font:inherit;font-size:11px;cursor:pointer;transition:background .18s,border-color .18s}
+.delete-confirm-cancel{border:1px solid rgba(218,180,116,.3);background:rgba(255,255,255,.04);color:#e8d6c3}
+.delete-confirm-cancel:hover{background:rgba(255,255,255,.1)}
+.delete-confirm-yes{border:1px solid rgba(190,105,91,.55);background:rgba(139,42,47,.3);color:#ffd4c7}
+.delete-confirm-yes:hover{background:rgba(160,45,45,.48);border-color:#d58b7d}
+
 .history-row{display:flex;align-items:center;gap:5px;padding:2px;border-radius:10px;transition:background .18s}
 .history-row:hover{background:rgba(255,255,255,.055)}
 .history-row .history-item{flex:1;min-width:0;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -531,6 +549,18 @@ body{
     </section>
   </div>
 
+  <div class="delete-confirm" id="deleteConfirm" hidden>
+    <div class="delete-confirm-backdrop" id="deleteConfirmBackdrop"></div>
+    <section class="delete-confirm-card" role="dialog" aria-modal="true" aria-labelledby="deleteConfirmTitle">
+      <h3 id="deleteConfirmTitle">حذف گفتگو</h3>
+      <p>این گفتگو برای همیشه حذف شود؟</p>
+      <div class="delete-confirm-actions">
+        <button type="button" class="delete-confirm-cancel" id="cancelDeleteConversation">انصراف</button>
+        <button type="button" class="delete-confirm-yes" id="confirmDeleteConversation">حذف گفتگو</button>
+      </div>
+    </section>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" id="adelMarkdownRenderer"></script>
   <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -681,6 +711,32 @@ body{
       `;
     }
 
+    function askDeleteConfirmation() {
+      const dialog = document.getElementById("deleteConfirm");
+      const yesButton = document.getElementById("confirmDeleteConversation");
+      const cancelButton = document.getElementById("cancelDeleteConversation");
+      const backdrop = document.getElementById("deleteConfirmBackdrop");
+      return new Promise((resolve) => {
+        const finish = (answer) => {
+          dialog.hidden = true;
+          yesButton.removeEventListener("click", onYes);
+          cancelButton.removeEventListener("click", onNo);
+          backdrop.removeEventListener("click", onNo);
+          document.removeEventListener("keydown", onKey);
+          resolve(answer);
+        };
+        const onYes = () => finish(true);
+        const onNo = () => finish(false);
+        const onKey = (event) => { if (event.key === "Escape") onNo(); };
+        yesButton.addEventListener("click", onYes);
+        cancelButton.addEventListener("click", onNo);
+        backdrop.addEventListener("click", onNo);
+        document.addEventListener("keydown", onKey);
+        dialog.hidden = false;
+        yesButton.focus();
+      });
+    }
+
     async function loadHistory() {
       const { data, error } = await sb
         .from("ai_conversations")
@@ -722,7 +778,7 @@ body{
         deleteButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14M10 10v6m4-6v6"/></svg>';
         deleteButton.addEventListener("click", async (event) => {
           event.stopPropagation();
-          const confirmed = window.confirm("این گفتگو برای همیشه حذف شود؟");
+          const confirmed = await askDeleteConfirmation();
           if (!confirmed) return;
 
           deleteButton.disabled = true;
