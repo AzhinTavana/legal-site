@@ -310,10 +310,11 @@ body{
 .copy-message{border:0;background:transparent;color:#d9b879;font:inherit;font-size:9px;cursor:pointer;padding:1px 3px}
 .copy-message:hover{color:#fff0c8}
 .thinking-indicator{align-self:flex-start;display:flex;align-items:center;gap:5px;margin:2px 0 5px;padding:10px 14px;border:1px solid rgba(218,180,116,.2);border-radius:14px 14px 14px 4px;background:rgba(91,49,39,.38);color:#e4c58e;font-size:11px;animation:messageAppear .25s ease both}
-.thinking-indicator i{width:2px;height:2px;border-radius:50%;background:#e5bd76;animation:thinkingPulse 1.15s infinite ease-in-out}
-.thinking-indicator i:nth-of-type(2){animation-delay:.16s}
-.thinking-indicator i:nth-of-type(3){animation-delay:.32s}
-@keyframes thinkingPulse{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
+.thinking-dots{display:inline-flex;align-items:center;gap:1px;margin-inline-start:1px;direction:ltr}
+.thinking-dots i{font-style:normal;opacity:.15;animation:thinkingFade 1.25s infinite ease-in-out}
+.thinking-dots i:nth-child(2){animation-delay:.2s}
+.thinking-dots i:nth-child(3){animation-delay:.4s}
+@keyframes thinkingFade{0%,100%{opacity:.18}50%{opacity:1}}
 @keyframes messageAppear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:800px){.messages{padding:14px 12px!important}.bubble{max-width:90%!important;font-size:12px!important;padding:9px 12px!important}}
 
@@ -683,7 +684,7 @@ body{
       const indicator = document.createElement("div");
       indicator.className = "thinking-indicator";
       indicator.id = "adelThinking";
-      indicator.innerHTML = '<span>عادل در حال اندیشیدن به پیام شماست...</span><i></i><i></i><i></i>';
+      indicator.innerHTML = '<span>عادل در حال اندیشیدن به پیام شماست</span><span class="thinking-dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span>';
       messagesBox.appendChild(indicator);
       messagesBox.scrollTop = messagesBox.scrollHeight;
     }
@@ -695,13 +696,7 @@ body{
     function showWelcome() {
       messagesBox.innerHTML = `
         <div class="welcome" id="welcomeBox">
-          <div class="welcome-symbol" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true">
-  <circle cx="50" cy="50" r="43" fill="none" stroke="currentColor" stroke-opacity=".48" stroke-width="1.2"/>
-  <path d="M47 24c-9-9-23-1-21 10-10 5-10 19 0 23-3 11 8 20 18 14 3-2 4-6 4-10V27c0-2 0-3-1-3Z" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M53 24c9-9 23-1 21 10 10 5 10 19 0 23 3 11-8 20-18 14-3-2-4-6-4-10V27c0-2 0-3 1-3Z" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M50 24v54M61 35h20M71 35l-10 20h20L71 35Zm-1 20c2 7 8 8 11 0M18 35h20M28 35 18 55h20L28 35Zm-10 20c2 7 8 8 11 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M28 58h20m24 0h-20" stroke="currentColor" stroke-width="2"/>
-</svg></div>
+          <div class="welcome-symbol" aria-hidden="true"><img src="assets/adel-emblem.svg" alt=""></div>
           <h2>سلام، من عادل هستم.</h2>
           <p>
             در زمینه مسائل عمومی حقوقی سؤالت رو مطرح کن.
